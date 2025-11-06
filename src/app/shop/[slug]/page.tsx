@@ -5,6 +5,7 @@ import { products, siteConfig } from "@/lib/data";
 import placeholderData from "@/lib/placeholder-images.json";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckCircle, Package, Heart, Thermometer } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
