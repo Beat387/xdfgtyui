@@ -8,7 +8,7 @@ import { Menu, Palmtree } from "lucide-react";
 import { siteConfig, navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 export function Header() {
   const pathname = usePathname();
@@ -49,6 +49,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
+              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
               <Link href="/" className="mb-8 flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
                 <Palmtree className="h-6 w-6 text-primary mr-2" />
                 <span className="font-bold">{siteConfig.name}</span>
