@@ -1,0 +1,80 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Palmtree } from "lucide-react";
+
+import { siteConfig, navLinks } from "@/lib/data";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+
+export function Header() {
+  const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 max-w-screen-2xl items-center">
+        <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Palmtree className="h-6 w-6 text-primary" />
+          <span className="font-headline font-bold sm:inline-block">
+            {siteConfig.name}
+          </span>
+        </Link>
+        <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "transition-colors hover:text-primary",
+                pathname === link.href ? "text-foreground font-semibold" : "text-foreground/60"
+              )}
+            >
+              {link.title}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <Button asChild className="hidden md:inline-flex">
+            <Link href="/wholesale">Request Wholesale Quote</Link>
+          </Button>
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle Menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <Link href="/" className="mb-8 flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
+                <Palmtree className="h-6 w-6 text-primary mr-2" />
+                <span className="font-bold">{siteConfig.name}</span>
+              </Link>
+              <div className="flex flex-col space-y-3">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                        "text-lg",
+                        pathname === link.href ? "text-primary font-semibold" : "text-muted-foreground"
+                    )}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.title}
+                  </Link>
+                ))}
+              </div>
+               <Button asChild className="mt-8 w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link href="/wholesale">Request Wholesale Quote</Link>
+              </Button>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}

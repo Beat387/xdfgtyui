@@ -1,0 +1,151 @@
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import { products, siteConfig } from "@/lib/data";
+import placeholderData from "@/lib/placeholder-images.json";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CheckCircle, Package, Heart, Thermometer } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons";
+import type { Metadata, ResolvingMetadata } from 'next';
+
+const { placeholderImages: PlaceHolderImages } = placeholderData;
+
+type Props = {
+  params: { slug: string };
+};
+
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const product = products.find((p) => p.slug === params.slug);
+
+  if (!product) {
+    return {
+      title: 'Product Not Found'
+    };
+  }
+
+  return {
+    title: product.name,
+    description: product.shortDescription,
+  };
+}
+
+export async function generateStaticParams() {
+  return products.map((product) => ({
+    slug: product.slug,
+  }));
+}
+
+export default function ProductDetailPage({ params }: { params: { slug:string } }) {
+  const product = products.find((p) => p.slug === params.slug);
+
+  if (!product) {
+    notFound();
+  }
+
+  const image = PlaceHolderImages.find((p) => p.id === product.imageId);
+  const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=I'm interested in ${product.name} dates.`;
+
+
+  return (
+    <div className="container mx-auto px-4 py-12 md:py-16">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
+        <div>
+          {image && (
+            <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
+              <Image
+                src={image.imageUrl}
+                alt={product.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                data-ai-hint={image.imageHint}
+              />
+            </div>
+          )}
+           <div className="mt-4 flex gap-2">
+                <Badge variant="secondary">Farm-Direct</Badge>
+                <Badge variant="secondary">Export-Ready</Badge>
+                <Badge variant="secondary">USD Pricing</Badge>
+            </div>
+        </div>
+        <div>
+          <h1 className="text-4xl md:text-5xl font-headline font-bold">{product.name}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">{product.description}</p>
+          
+          <div className="mt-8">
+            <h3 className="font-semibold mb-2">Grade</h3>
+            <div className="flex gap-2">
+                {product.grades.map(grade => (
+                    <Button key={grade} variant="outline" disabled>{grade}</Button>
+                ))}
+            </div>
+          </div>
+          
+          <div className="mt-6">
+            <h3 className="font-semibold mb-2">Pack Size</h3>
+            <div className="flex flex-wrap gap-2">
+                {product.packSizes.map(size => (
+                    <Button key={size} variant="outline" disabled>{size}</Button>
+                ))}
+                 <Button variant="outline" disabled>Custom/Quote</Button>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Button size="lg" disabled>Add to Cart (Coming Soon)</Button>
+            <Button size="lg" asChild variant="secondary">
+              <Link href="/wholesale">Request Wholesale Quote</Link>
+            </Button>
+            <Button size="lg" asChild variant="default" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
+               <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="mr-2 h-5 w-5"/>
+                WhatsApp
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <Tabs defaultValue="details" className="mt-16">
+        <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto">
+          <TabsTrigger value="details">Details</TabsTrigger>
+          <TabsTrigger value="nutrition">Nutrition</TabsTrigger>
+          <TabsTrigger value="storage">Storage</TabsTrigger>
+        </TabsList>
+        <TabsContent value="details" className="mt-6 max-w-4xl mx-auto">
+            <Card>
+                <CardContent className="p-6 text-base">
+                    <p>{product.shortDescription}</p>
+                    <ul className="mt-4 space-y-2">
+                        <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> 100% Natural, no additives.</li>
+                        <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Sourced directly from our farms in Madinah region.</li>
+                        <li className="flex items-center"><CheckCircle className="h-5 w-5 text-primary mr-2" /> Handpicked and sorted to ensure highest quality.</li>
+                    </ul>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="nutrition" className="mt-6 max-w-4xl mx-auto">
+            <Card>
+                <CardContent className="p-6 space-y-4">
+                    <p><Heart className="inline h-5 w-5 text-primary mr-2"/> A great source of natural energy, fiber, and essential minerals like potassium.</p>
+                    <p>For detailed nutritional information, please visit our <Link href="/nutrition" className="text-primary underline">Nutrition & Benefits</Link> page.</p>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="storage" className="mt-6 max-w-4xl mx-auto">
+            <Card>
+                 <CardContent className="p-6 space-y-4">
+                    <p><Thermometer className="inline h-5 w-5 text-primary mr-2"/> Store in a cool, dry place away from direct sunlight for a shelf life of up to 12 months.</p>
+                    {product.slug.includes('rutab') && <p className="font-semibold text-primary"><Package className="inline h-5 w-5 mr-2" />Sukkary Rutab is a fresh date and must be refrigerated (0-5°C) to maintain its quality and softness.</p>}
+                </CardContent>
+            </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

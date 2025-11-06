@@ -1,3 +1,88 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-farm",
+      "description": "A sprawling palm tree farm under a golden sun.",
+      "imageUrl": "https://images.unsplash.com/photo-1606445095898-16c730da5732?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwYWxtJTIwZmFybXxlbnwwfHx8fDE3NjI0NDE2OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "palm farm"
+    },
+    {
+      "id": "ajwa-dates",
+      "description": "Close-up of dark, wrinkled Ajwa dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1663505304875-9c22c1f31a8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhandhJTIwZGF0ZXN8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ajwa dates"
+    },
+    {
+      "id": "safawi-dates",
+      "description": "Elongated, dark brown Safawi dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1663136618135-d11b4dbd22c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzYWZhd2klMjBkYXRlc3xlbnwwfHx8fDE3NjI0NDE2OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "safawi dates"
+    },
+    {
+      "id": "sukkary-muftal-dates",
+      "description": "Golden, conical Sukkary Muftal dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1681122449774-e8ae4bc2cd92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWtrYXJ5JTIwZGF0ZXN8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sukkary dates"
+    },
+    {
+      "id": "sukkary-rutab-dates",
+      "description": "Soft, moist Sukkary Rutab dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1620218183636-233b1f2a0404?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMGRhdGVzfGVufDB8fHx8MTc2MjQ0MTY5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh dates"
+    },
+    {
+      "id": "medjool-dates",
+      "description": "Large, luscious Medjool dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1650200647671-5bf441cbc24d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtZWRqb29sJTIwZGF0ZXN8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medjool dates"
+    },
+    {
+      "id": "packaging-pouch",
+      "description": "A modern retail pouch for dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1706881811933-91780526cdc1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmb29kJTIwcG91Y2h8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food pouch"
+    },
+    {
+      "id": "packaging-carton",
+      "description": "Branded bulk cartons for shipping dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1658511629019-39e55d37515a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxicmFuZGVkJTIwY2FydG9ufGVufDB8fHx8MTc2MjQ0MTY5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "branded carton"
+    },
+    {
+      "id": "packaging-private-label",
+      "description": "Custom branded packaging for dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1634814407060-de5879efd7a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXN0b20lMjBwYWNrYWdpbmd8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "custom packaging"
+    },
+    {
+      "id": "farm-banner",
+      "description": "A single palm tree against a clear blue sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwYWxtJTIwdHJlZXxlbnwwfHx8fDE3NjI0MTcxMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "palm tree"
+    },
+    {
+      "id": "farm-story-1",
+      "description": "Hands carefully picking dates from a palm tree.",
+      "imageUrl": "https://images.unsplash.com/photo-1663918064404-0e780e0a6300?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXJ2ZXN0aW5nJTIwZGF0ZXN8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "harvesting dates"
+    },
+    {
+      "id": "farm-story-2",
+      "description": "Workers sorting and grading dates in a clean facility.",
+      "imageUrl": "https://images.unsplash.com/photo-1604443402123-0bf4dd913f05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9vZCUyMHByb2Nlc3Npbmd8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "food processing"
+    },
+    {
+      "id": "farm-story-3",
+      "description": "A family photo of the farm owners.",
+      "imageUrl": "https://images.unsplash.com/photo-1761839259484-4741afbbdcbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYW1pbHklMjBmYXJtfGVufDB8fHx8MTc2MjQ0MTY5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family farm"
+    },
+    {
+      "id": "nutrition-banner",
+      "description": "A beautiful arrangement of various dates.",
+      "imageUrl": "https://images.unsplash.com/photo-1621539913160-fa36c7f88a9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkYXRlcyUyMHZhcmlldHl8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dates variety"
+    }
+  ]
 }
