@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Metadata } from 'next';
+import { PriceCalculator } from "./_components/price-calculator";
 
 export const metadata: Metadata = {
   title: 'Worldwide Shipping Rates (SPL)',
@@ -27,7 +28,7 @@ const rates1 = [
     { country: "Pakistan", دولة: "باكستان", price1: "297", price2: "364", price3: "519" },
     { country: "Philippines", دولة: "الفلبين", price1: "297", price2: "364", price3: "519" },
     { country: "Poland", دولة: "بولندا", price1: "277", price2: "351", price3: "495" },
-    { country: "Senegal", دولة: "السنغال", price1: "237", price2: "351", price3: "519" },
+    { country: "Senegal", دولة: "السنغال", price1: "237", price2: "351", price3: "495" },
     { country: "Singapore", دولة: "سنغافورة", price1: "237", price2: "351", price3: "519" },
     { country: "South Africa", دولة: "جنوب أفريقيا", price1: "297", price2: "422", price3: "519" },
     { country: "Srilanka", دولة: "سريلانكا", price1: "327", price2: "351", price3: "495" },
@@ -73,18 +74,21 @@ const rates2 = [
     { country: "Kuwait", دولة: "الكويت", price1: "237", price2: "265", price3: "309" },
 ];
 
-const RatesTable = ({ rates }: { rates: typeof rates1 }) => (
+const allRates = [...rates1, ...rates2];
+
+const RatesTable = ({ rates, title }: { rates: typeof rates1, title: string }) => (
     <Card className="mb-8">
         <CardContent className="p-0">
+            <h3 className="p-4 font-headline text-lg font-bold">{title}</h3>
             <div className="overflow-x-auto">
                 <Table>
                     <TableHeader>
                         <TableRow>
                             <TableHead className="text-right" dir="rtl">الدولة</TableHead>
                             <TableHead>Country</TableHead>
-                            <TableHead className="whitespace-nowrap">السعر بالريال Weight 30 to 20 kg</TableHead>
-                            <TableHead className="whitespace-nowrap">السعر بالريال Weight 20 to 10 kg</TableHead>
-                            <TableHead className="whitespace-nowrap">السعر بالريال Weight 10 to 1 kg</TableHead>
+                            <TableHead className="whitespace-nowrap text-right">1–10 kg (SAR)</TableHead>
+                            <TableHead className="whitespace-nowrap text-right">10–20 kg (SAR)</TableHead>
+                            <TableHead className="whitespace-nowrap text-right">20–30 kg (SAR)</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -92,9 +96,9 @@ const RatesTable = ({ rates }: { rates: typeof rates1 }) => (
                             <TableRow key={rate.country}>
                                 <TableCell className="text-right font-medium" dir="rtl">{rate.دولة}</TableCell>
                                 <TableCell className="font-medium">{rate.country}</TableCell>
-                                <TableCell>{rate.price3}</TableCell>
-                                <TableCell>{rate.price2}</TableCell>
-                                <TableCell>{rate.price1}</TableCell>
+                                <TableCell className="text-right">{rate.price1}</TableCell>
+                                <TableCell className="text-right">{rate.price2}</TableCell>
+                                <TableCell className="text-right">{rate.price3}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
@@ -123,6 +127,8 @@ export default function ShippingRatesPage() {
                 </p>
             </div>
 
+            <PriceCalculator rates={allRates} />
+
             <div className="my-12 text-center bg-secondary text-secondary-foreground p-6 rounded-lg">
                 <h2 className="text-3xl font-bold font-headline">SPL</h2>
                 <p className="text-2xl mt-2" dir="rtl">نقدم لك أفضل خدمات الشحن</p>
@@ -131,8 +137,8 @@ export default function ShippingRatesPage() {
                 <p className="text-lg">Ship anywhere worldwide with the best prices</p>
             </div>
             
-            <RatesTable rates={rates2} />
-            <RatesTable rates={rates1} />
+            <RatesTable rates={rates2.sort((a,b) => a.country.localeCompare(b.country))} title="Countries A-K" />
+            <RatesTable rates={rates1.sort((a,b) => a.country.localeCompare(b.country))} title="Countries M-Z" />
 
             <div className="my-12 space-y-2 text-center text-muted-foreground">
                 <p>SPL is pleased to provide you with easy delivery through multiple branches from Makkah and Madinah to anywhere in the world, at the lowest prices.</p>
