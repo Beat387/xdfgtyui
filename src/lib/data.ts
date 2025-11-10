@@ -19,6 +19,7 @@ export const navLinks = [
     { title: "Packaging", href: "/packaging" },
     { title: "Wholesale", href: "/wholesale" },
     { title: "Pricing", href: "/pricing" },
+    { title: "Price Calculator", href: "/price-calculator" },
     { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
     { title: "Nutrition", href: "/nutrition" },
     { title: "Our Farm", href: "/our-farm" },
