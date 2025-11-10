@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { packagingOptions } from '@/lib/data';
 import placeholderData from '@/lib/placeholder-images.json';
 import type { Metadata } from 'next';
@@ -10,7 +10,7 @@ const { placeholderImages: PlaceHolderImages } = placeholderData;
 
 export const metadata: Metadata = {
   title: 'Packaging Solutions',
-  description: 'Explore our packaging options, from retail pouches (250g, 500g, 1kg) and bulk cartons (5kg, 10kg) to fully customized private label solutions for your brand.',
+  description: 'Explore our packaging options, from retail pouches (1kg, 500g, 250g) and bulk cartons (5kg, 10kg) to fully customized private label solutions for your brand.',
 };
 
 export default function PackagingPage() {

@@ -2,7 +2,7 @@ import { Tractor, Globe, DollarSign, Package, type LucideIcon } from 'lucide-rea
 
 export const siteConfig = {
     name: "Alharby Dates",
-    description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, custom packaging, MOQ 50 kg.",
+    description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, custom packaging, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
     contact: {
         whatsapp: "+966 53 017 2025",
         email: "Alharbyhassan54@gmail.com",
@@ -19,6 +19,7 @@ export const navLinks = [
     { title: "Packaging", href: "/packaging" },
     { title: "Wholesale", href: "/wholesale" },
     { title: "Pricing", href: "/pricing" },
+    { title: "Shipping Rates", href: "/shipping-rates" },
     { title: "Nutrition", href: "/nutrition" },
     { title: "Our Farm", href: "/our-farm" },
     { title: "Policies", href: "/policies" },
@@ -103,8 +104,8 @@ export const whyChooseUs: WhyChooseUs[] = [
 ];
 
 export const packagingOptions = [
-    { title: "Retail Pouches", description: "Convenient, resealable pouches in 250g, 500g, and 1kg sizes.", imageId: "packaging-pouch" },
-    { title: "Bulk Cartons", description: "Sturdy cartons for wholesale, available in 5kg and 10kg.", imageId: "packaging-carton" },
+    { title: "Retail Pouches", description: "Convenient, resealable pouches in 1 kg, 500g and 250g sizes.", imageId: "packaging-pouch" },
+    { title: "Bulk Cartons", description: "Sturdy cartons for wholesale, available in 5 kg and 10 kg.", imageId: "packaging-carton" },
     { title: "Private Label", description: "Your brand, our premium dates. We work with you on custom designs.", imageId: "packaging-private-label" },
 ];
 
@@ -158,8 +159,15 @@ export const policies = [
     },
     {
         title: "Dates Sales & Quality Terms",
-        content: "• Dates are classified by quality: Grade 1, Grade 2 (and Royal if specified for Muftal) based on approved standards. • Dates are stored under optimal conditions until delivery. • Customers are responsible for proper storage in a cool, dry place after receipt; Sukkary Rutab is best kept refrigerated. • Prices are listed in the official file and updated periodically. • Minimum order quantity (MOQ) is 50 kg unless otherwise agreed. • Packaging can be customized as per your request."
+        content: "• Dates are classified by quality: Grade 1, Grade 2 based on approved standards. • Dates are stored under optimal conditions until delivery. • Customers are responsible for proper storage in a cool, dry place after receipt; Sukkary Rutab is best kept refrigerated. • Prices are listed in the official file and updated periodically. • Minimum order quantity (MOQ) is 50 kg unless otherwise agreed. • Packaging can be customized as per your request."
     }
 ];
 
 export const incoterms = ["FOB", "CIF", "DDP"];
+
+export type ShippingRate = {
+    Country: string;
+    '1-10 kg (SAR)': string;
+    '10-20 kg (SAR)': string;
+    '20-30 kg (SAR)': string;
+};

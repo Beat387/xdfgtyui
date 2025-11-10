@@ -9,10 +9,10 @@ import { siteConfig } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.name,
+    default: "Alharby Dates Farm | Premium Madinah Dates — Ajwa, Safawi, Sukkary",
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
   icons: {
     icon: '/favicon.ico',
   },

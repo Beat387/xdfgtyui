@@ -17,7 +17,7 @@ import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { products, incoterms, packagingOptions } from "@/lib/data";
+import { products, incoterms } from "@/lib/data";
 import {
   Select,
   SelectContent,
@@ -149,9 +149,10 @@ export function QuoteForm() {
                             <SelectValue placeholder="Select packaging" />
                         </SelectTrigger>
                         <SelectContent>
-                            {packagingOptions.map(opt => opt.title.includes("Bulk") && <SelectItem key={opt.title} value={opt.description}>{opt.title}</SelectItem>)}
-                             <SelectItem value="Retail pouches (1 kg, 500g, etc)">Retail Pouches</SelectItem>
-                             <SelectItem value="Custom / Private Label">Custom / Private Label</SelectItem>
+                             <SelectItem value="1 kg pouch">1 kg pouch</SelectItem>
+                             <SelectItem value="5 kg carton">5 kg carton</SelectItem>
+                             <SelectItem value="10 kg carton">10 kg carton</SelectItem>
+                             <SelectItem value="Custom">Custom</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
@@ -164,7 +165,7 @@ export function QuoteForm() {
                     <Select name="incoterms" defaultValue="FOB">
                         <SelectTrigger id="incoterms">
                             <SelectValue placeholder="Select Incoterms" />
-                        </SelectTrigger>
+                        </Trigger>
                         <SelectContent>
                             {incoterms.map(term => <SelectItem key={term} value={term}>{term}</SelectItem>)}
                         </SelectContent>
@@ -179,6 +180,12 @@ export function QuoteForm() {
             </div>
             
             <SubmitButton />
+             {state.success && (
+                <p className="text-sm font-medium text-green-600">{state.message}</p>
+            )}
+             {!state.success && state.message &&(
+                <p className="text-sm font-medium text-destructive">{state.message}</p>
+            )}
         </form>
       </CardContent>
     </Card>

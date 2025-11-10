@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle, Package, Heart, Thermometer } from "lucide-react";
+import { CheckCircle, Package, Heart, Thermometer, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import type { Metadata, ResolvingMetadata } from 'next';
 
@@ -93,12 +93,12 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
                 {product.packSizes.map(size => (
                     <Button key={size} variant="outline" disabled>{size}</Button>
                 ))}
-                 <Button variant="outline" disabled>Custom/Quote</Button>
+                 <Button variant="outline" disabled>Custom</Button>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button size="lg" disabled>Add to Cart (Coming Soon)</Button>
+            <Button size="lg" disabled>Add to Cart</Button>
             <Button size="lg" asChild variant="secondary">
               <Link href="/wholesale">Request Wholesale Quote</Link>
             </Button>
@@ -113,10 +113,11 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
       </div>
 
       <Tabs defaultValue="details" className="mt-16">
-        <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto">
+        <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto">
           <TabsTrigger value="details">Details</TabsTrigger>
-          <TabsTrigger value="nutrition">Nutrition</TabsTrigger>
-          <TabsTrigger value="storage">Storage</TabsTrigger>
+          <TabsTrigger value="storage">Storage & Shelf Life</TabsTrigger>
+          <TabsTrigger value="packaging">Packaging</TabsTrigger>
+          <TabsTrigger value="wholesale">Wholesale</TabsTrigger>
         </TabsList>
         <TabsContent value="details" className="mt-6 max-w-4xl mx-auto">
             <Card>
@@ -130,19 +131,27 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
                 </CardContent>
             </Card>
         </TabsContent>
-        <TabsContent value="nutrition" className="mt-6 max-w-4xl mx-auto">
-            <Card>
-                <CardContent className="p-6 space-y-4">
-                    <p><Heart className="inline h-5 w-5 text-primary mr-2"/> A great source of natural energy, fiber, and essential minerals like potassium.</p>
-                    <p>For detailed nutritional information, please visit our <Link href="/nutrition" className="text-primary underline">Nutrition & Benefits</Link> page.</p>
-                </CardContent>
-            </Card>
-        </TabsContent>
         <TabsContent value="storage" className="mt-6 max-w-4xl mx-auto">
             <Card>
                  <CardContent className="p-6 space-y-4">
-                    <p><Thermometer className="inline h-5 w-5 text-primary mr-2"/> Store in a cool, dry place away from direct sunlight for a shelf life of up to 12 months.</p>
+                    <p><Thermometer className="inline h-5 w-5 text-primary mr-2"/>Store in a cool, dry place away from direct sunlight for a shelf life of up to 12 months.</p>
                     {product.slug.includes('rutab') && <p className="font-semibold text-primary"><Package className="inline h-5 w-5 mr-2" />Sukkary Rutab is a fresh date and must be refrigerated (0-5°C) to maintain its quality and softness.</p>}
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="packaging" className="mt-6 max-w-4xl mx-auto">
+            <Card>
+                 <CardContent className="p-6 space-y-4">
+                    <p><Package className="inline h-5 w-5 text-primary mr-2"/>We can pack as per your request—retail, bulk, or private label. We offer a range of professional packaging solutions designed to preserve freshness and meet your market requirements.</p>
+                    <p>Visit our <Link href="/packaging" className="text-primary underline">Packaging Solutions</Link> page for more details.</p>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="wholesale" className="mt-6 max-w-4xl mx-auto">
+            <Card>
+                 <CardContent className="p-6 space-y-4">
+                    <p><ShieldCheck className="inline h-5 w-5 text-primary mr-2"/>The Minimum Order Quantity (MOQ) is 50 kg.</p>
+                    <p>For larger volumes and business inquiries, please <Link href="/wholesale" className="text-primary underline">request a wholesale quote</Link>.</p>
                 </CardContent>
             </Card>
         </TabsContent>

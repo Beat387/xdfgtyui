@@ -65,7 +65,7 @@ export async function submitWholesaleQuote(
     console.log("New Wholesale Quote Request:", data);
 
     return {
-      message: "Thank you! We’ll reply within 1 business day with pricing and shipping options.",
+      message: "We'll reply within 1 business day.",
       success: true,
     };
   } catch (error) {

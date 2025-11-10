@@ -15,7 +15,7 @@ export default function WholesalePage() {
             Wholesale & Private Label
           </h1>
           <p className="mt-3 max-w-2xl mx-auto text-lg text-muted-foreground">
-            For importers, distributors, and private labels. Please fill out the form below to receive a personalized quote for your business needs.
+            For importers, distributors, and private labels. Please fill out the form below to receive a personalized quote for your business needs. We reply within 1 business day.
           </p>
           <p className="mt-2 text-sm text-primary font-semibold">Minimum Order Quantity (MOQ): 50 kg</p>
         </div>

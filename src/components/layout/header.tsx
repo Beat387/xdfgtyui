@@ -38,7 +38,10 @@ export function Header() {
           ))}
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <Button asChild className="hidden md:inline-flex">
+           <Button asChild className="hidden md:inline-flex">
+              <Link href="/shop">Shop</Link>
+            </Button>
+          <Button asChild className="hidden md:inline-flex" variant="secondary">
             <Link href="/wholesale">Request Wholesale Quote</Link>
           </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -49,7 +52,7 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left">
-              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+               <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
               <Link href="/" className="mb-8 flex items-center" onClick={() => setIsMobileMenuOpen(false)}>
                 <Palmtree className="h-6 w-6 text-primary mr-2" />
                 <span className="font-bold">{siteConfig.name}</span>
