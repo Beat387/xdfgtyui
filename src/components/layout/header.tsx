@@ -3,16 +3,31 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Palmtree } from "lucide-react";
+import { Menu, Palmtree, ChevronDown } from "lucide-react";
 
 import { siteConfig, navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const importantPagesLinks = [
+    { title: "Shop", href: "/shop" },
+    { title: "Packaging", href: "/packaging" },
+    { title: "Wholesale", href: "/wholesale" },
+    { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
+  ];
+  const regularNavLinks = navLinks.filter(
+    (link) => !importantPagesLinks.some((imp) => imp.href === link.href)
+  );
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -24,7 +39,7 @@ export function Header() {
           </span>
         </Link>
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
-          {navLinks.map((link) => (
+          {regularNavLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -36,6 +51,29 @@ export function Header() {
               {link.title}
             </Link>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-foreground/60 hover:text-primary px-0">
+                Important Pages
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {importantPagesLinks.map((link) => (
+                 <DropdownMenuItem key={link.href} asChild>
+                    <Link
+                    href={link.href}
+                    className={cn(
+                        "transition-colors hover:text-primary",
+                        pathname === link.href ? "text-foreground font-semibold" : "text-foreground/60"
+                    )}
+                    >
+                    {link.title}
+                    </Link>
+              </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
            <Button asChild className="hidden md:inline-flex">
