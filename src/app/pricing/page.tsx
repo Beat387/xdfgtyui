@@ -38,9 +38,9 @@ export default function PricingPage() {
               <TableCaption className="text-left mt-6 space-y-2 text-sm text-muted-foreground">
                 <p><strong>Please Note:</strong></p>
                 <ul className="list-disc list-inside">
-                  <li>Prices shown in USD per kg.</li>
-                  <li>A 15% tax applies to all orders.</li>
-                  <li>Shipping is free worldwide.</li>
+                  <li>Prices shown in USD.</li>
+                  <li>VAT 15% applies to orders delivered inside Saudi Arabia.</li>
+                  <li>Shipping is quoted separately.</li>
                   <li>Prices may vary by season and quantity.</li>
                   <li>Minimum Order Quantity (MOQ) is <strong>50 kg</strong>.</li>
                 </ul>
