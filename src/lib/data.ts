@@ -69,16 +69,6 @@ export const products: Product[] = [
         packSizes: ["1 kg pouch", "5 kg carton", "10 kg carton"],
         shortDescription: "Flavor: Extra sweet, juicy. Texture: Soft, moist, creamy. Origin: Al-Qassim."
     },
-    {
-        name: "Medjool Dates",
-        slug: "medjool",
-        imageId: "medjool-dates",
-        benefit: "Large, sweet, and succulent, often called the 'King of Dates'.",
-        description: "Medjool dates are revered for their large size, soft texture, and rich, caramel-like taste. They are plump and juicy, making them an excellent choice for eating fresh or for use in gourmet recipes.",
-        grades: ["Grade 1", "Grade 2"],
-        packSizes: ["1 kg pouch", "5 kg carton", "10 kg carton"],
-        shortDescription: "Flavor: Rich, caramel-like. Texture: Soft, succulent. Origin: Palestine."
-    },
 ];
 
 type WhyChooseUs = {
@@ -101,10 +91,10 @@ export const packagingOptions = [
 ];
 
 export const pricing = [
+    { variety: "Ajwa", grade1: "$7.47", grade2: "$4.80" },
     { variety: "Safawi", grade1: "$4.53", grade2: "$3.47" },
     { variety: "Sukkary Muftal", grade1: "$5.00", grade2: "$3.52" },
     { variety: "Sukkary Rutab (Fresh/Soft)", grade1: "$4.20", grade2: "$3.47" },
-    { variety: "Medjool", grade1: "Request Price", grade2: "Request Price" },
 ];
 
 export const nutritionInfo = {
