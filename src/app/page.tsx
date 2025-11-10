@@ -43,7 +43,7 @@ export default function Home() {
             <span className="text-primary">Farm-Direct • Export-Grade</span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-neutral-200">
-            Sourced from the blessed land of Madinah, we deliver the finest quality dates worldwide.
+            Sourced from the blessed land of Madinah, we deliver the finest quality dates worldwide with free shipping.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="font-bold text-base">
@@ -162,7 +162,7 @@ export default function Home() {
                 </CardContent>
             </Card>
             <div className="text-center mt-6 text-sm text-muted-foreground">
-                <p>KSA deliveries include VAT 15% • Shipping quoted separately • MOQ 50 kg for wholesale.</p>
+                <p>15% tax applies to all orders • Shipping is free • MOQ 50 kg for wholesale.</p>
                 <Button asChild variant="link" className="text-primary mt-2">
                     <Link href="/pricing">View Full Price List</Link>
                 </Button>

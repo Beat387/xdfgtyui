@@ -2,7 +2,7 @@ import { Tractor, Globe, DollarSign, Package, type LucideIcon } from 'lucide-rea
 
 export const siteConfig = {
     name: "Alharby Dates",
-    description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, custom packaging, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
+    description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
     contact: {
         whatsapp: "+966 53 017 2025",
         email: "Alharbyhassan54@gmail.com",
@@ -19,7 +19,7 @@ export const navLinks = [
     { title: "Packaging", href: "/packaging" },
     { title: "Wholesale", href: "/wholesale" },
     { title: "Pricing", href: "/pricing" },
-    { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
+    { title: "Price Calculator", href: "/shipping-rates" },
     { title: "Nutrition", href: "/nutrition" },
     { title: "Our Farm", href: "/our-farm" },
     { title: "Policies", href: "/policies" },
@@ -147,7 +147,7 @@ export const policies = [
     },
     {
         title: "Shipping & Delivery Policy",
-        content: "Orders are processed within 1–3 business days after confirmation. Delivery time varies by destination and shipping method. Once dispatched, delays caused by the shipping company or customs are outside our control."
+        content: "We offer free worldwide shipping. Orders are processed within 1–3 business days after confirmation. Delivery time varies by destination. Once dispatched, delays caused by customs are outside our control."
     },
     {
         title: "Return & Exchange Policy",
@@ -155,7 +155,7 @@ export const policies = [
     },
     {
         title: "Payment Policy",
-        content: "We accept bank transfer, credit/debit cards, and cash on delivery (where available). All prices are in USD. For orders delivered inside Saudi Arabia, VAT (15%) is applied where applicable."
+        content: "We accept bank transfer, credit/debit cards, and cash on delivery (where available). All prices are in USD. A 15% tax is applied to all orders. For orders delivered inside Saudi Arabia, an additional VAT may apply."
     },
     {
         title: "Dates Sales & Quality Terms",
