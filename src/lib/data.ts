@@ -40,16 +40,6 @@ export type Product = {
 
 export const products: Product[] = [
     {
-        name: "Ajwa Dates",
-        slug: "ajwa",
-        imageId: "ajwa-dates",
-        benefit: "Known for its soft, fruity, and dark texture, held in high esteem.",
-        description: "A celebrated variety from Madinah, Ajwa dates are distinguished by their unique round shape and deep crimson, almost black, color. They offer a delightful blend of softness and a mildly sweet, prune-like flavor, making them a prized delicacy.",
-        grades: ["Grade 1", "Grade 2"],
-        packSizes: ["1 kg pouch", "5 kg carton", "10 kg carton"],
-        shortDescription: "Flavor: Mildly sweet, prune-like. Texture: Soft, fleshy. Origin: Madinah."
-    },
-    {
         name: "Safawi Dates",
         slug: "safawi",
         imageId: "safawi-dates",
@@ -111,7 +101,6 @@ export const packagingOptions = [
 ];
 
 export const pricing = [
-    { variety: "Ajwa", grade1: "$7.47", grade2: "$4.80" },
     { variety: "Safawi", grade1: "$4.53", grade2: "$3.47" },
     { variety: "Sukkary Muftal", grade1: "$5.00", grade2: "$3.52" },
     { variety: "Sukkary Rutab (Fresh/Soft)", grade1: "$4.20", grade2: "$3.47" },
