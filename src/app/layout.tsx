@@ -6,6 +6,7 @@ import { WhatsAppButton } from '@/components/shared/whatsapp-button';
 import { ChatbotWidget } from '@/components/shared/chatbot-widget';
 import './globals.css';
 import { siteConfig } from '@/lib/data';
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: {
@@ -56,8 +57,28 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <Script
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              const gtranslateSettings = {
+                "default_language": "en",
+                "native_language_names": true,
+                "languages": ["en", "ur", "fr", "de", "it", "es", "nl", "pt", "tr"],
+                "wrapper_selector": ".gtranslate_wrapper",
+                "flag_style": "3d"
+              };
+            `,
+          }}
+        />
+        <Script
+          strategy="afterInteractive"
+          src="https://cdn.gtranslate.net/widgets/latest/float.js"
+          defer
+        />
       </head>
       <body className="font-body antialiased">
+        <div className="gtranslate_wrapper"></div>
         <div className="relative flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">{children}</main>
