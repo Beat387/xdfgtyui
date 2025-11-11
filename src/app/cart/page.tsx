@@ -46,15 +46,15 @@ export default function CartPage() {
               <div className="divide-y">
                 {cart.map((item) => (
                   <div key={item.id} className="flex items-center gap-4 p-4">
-                    <div className="relative h-24 w-24 rounded-md overflow-hidden">
-                       {item.image ? (
+                    <div className="relative h-24 w-24 rounded-md overflow-hidden bg-muted">
+                       {item.image && (
                         <Image
                             src={item.image}
                             alt={item.name}
                             fill
                             className="object-cover"
                         />
-                       ) : <div className="bg-muted h-full w-full"/> }
+                       )}
                     </div>
                     <div className="flex-grow">
                       <h3 className="font-semibold">{item.name}</h3>

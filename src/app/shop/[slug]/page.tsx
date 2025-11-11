@@ -20,13 +20,13 @@ const { placeholderImages: PlaceHolderImages } = placeholderData;
 
 function ProductDetails({ slug }: { slug: string }) {
   const product = products.find((p) => p.slug === slug);
-  const { addToCart } = useCart();
-  const { toast } = useToast();
-
+  
   if (!product) {
     notFound();
   }
-
+  
+  const { addToCart } = useCart();
+  const { toast } = useToast();
   const [selectedGrade, setSelectedGrade] = useState<string>(product.grades[0]);
   const [selectedPackSize, setSelectedPackSize] = useState<string>(product.packSizes[0]);
 
