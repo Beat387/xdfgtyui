@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useCart } from "@/context/cart-context";
 import { Badge } from "@/components/ui/badge";
+import { LoginButton } from "@/components/auth/login-button";
 
 export function Header() {
   const pathname = usePathname();
@@ -81,7 +82,8 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
         </nav>
-        <div className="flex flex-1 items-center justify-end space-x-4">
+        <div className="flex flex-1 items-center justify-end space-x-2">
+            <LoginButton />
             <Button asChild variant="ghost" size="icon" className="relative">
                 <Link href="/cart">
                     <ShoppingCart className="h-5 w-5" />
@@ -99,9 +101,6 @@ export function Header() {
            <Button asChild className="hidden md:inline-flex">
               <Link href="/shop">Shop</Link>
             </Button>
-          <Button asChild className="hidden md:inline-flex" variant="secondary">
-            <Link href="/wholesale">Request Wholesale Quote</Link>
-          </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" className="md:hidden">
