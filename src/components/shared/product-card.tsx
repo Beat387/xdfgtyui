@@ -13,7 +13,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const image = PlaceHolderImages.find(p => p.id === product.imageId);
+  const image = PlaceHolderImages.find(p => p.id === product.imageIds[0]);
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">

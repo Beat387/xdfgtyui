@@ -17,20 +17,13 @@ export const navLinks = [
     { title: "Home", href: "/" },
     { title: "Shop", href: "/shop" },
     { title: "Cart", href: "/cart" },
-    { title: "Packaging", href: "/packaging" },
-    { title: "Wholesale", href: "/wholesale" },
-    { title: "Pricing", href: "/pricing" },
-    { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
     { title: "Nutrition", href: "/nutrition" },
-    { title: "Our Farm", href: "/our-farm" },
-    { title: "Policies", href: "/policies" },
-    { title: "Contact", href: "/contact" },
 ];
 
 export type Product = {
     name: string;
     slug: string;
-    imageId: string;
+    imageIds: string[];
     benefit: string;
     description: string;
     grades: string[];
@@ -42,7 +35,7 @@ export const products: Product[] = [
     {
         name: "Ajwa Dates",
         slug: "ajwa",
-        imageId: "ajwa-dates",
+        imageIds: ["ajwa-dates", "ajwa-dates-2", "ajwa-dates-3", "ajwa-dates-4"],
         benefit: "A revered date with a fine texture and fruity taste.",
         description: "Ajwa dates are a celebrated variety from Madinah, known for their soft, luscious texture and a fine, fruity flavor. They are darker in color and have a unique, rounded shape. Ajwa dates hold a special place in Islamic tradition.",
         grades: ["Grade 1", "Grade 2"],
@@ -52,7 +45,7 @@ export const products: Product[] = [
     {
         name: "Safawi Dates",
         slug: "safawi",
-        imageId: "safawi-dates",
+        imageIds: ["safawi-dates"],
         benefit: "A soft, chewy date with a sweet flavor.",
         description: "Safawi dates are a soft, semi-dried date variety, characteristically identified by their particular deep black color, length, and medium size. They share similarities with Ajwa dates in terms of their refined texture and taste.",
         grades: ["Grade 1", "Grade 2"],
@@ -62,7 +55,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Muftal Dates",
         slug: "sukkary-muftal",
-        imageId: "sukkary-muftal-dates",
+        imageIds: ["sukkary-muftal-dates"],
         benefit: "Crisp, sweet, and perfect for a natural energy boost.",
         description: "Sukkary dates, often called 'Royal Dates', are famous for their golden, light, and melt-in-your-mouth quality. The Muftal variety is firm and crisp, offering a unique sweetness that is both satisfying and not overpowering.",
         grades: ["Grade 1", "Grade 2"],
@@ -72,7 +65,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Rutab Dates",
         slug: "sukkary-rutab",
-        imageId: "sukkary-rutab-dates",
+        imageIds: ["sukkary-rutab-dates"],
         benefit: "Fresh and soft, a true melt-in-your-mouth experience.",
         description: "The Rutab stage of Sukkary dates is when they are fresh, soft, and exceptionally moist. They are incredibly sweet and creamy, offering a luxurious experience. Best stored refrigerated to maintain freshness.",
         grades: ["Grade 1", "Grade 2"],

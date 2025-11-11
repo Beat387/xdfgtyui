@@ -14,6 +14,13 @@ import { CheckCircle, Package, Thermometer, ShieldCheck, ShoppingCart } from "lu
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
 import { useToast } from "@/hooks/use-toast";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
@@ -30,7 +37,7 @@ function ProductDetails({ slug }: { slug: string }) {
   const [selectedGrade, setSelectedGrade] = useState<string>(product.grades[0]);
   const [selectedPackSize, setSelectedPackSize] = useState<string>(product.packSizes[0]);
 
-  const image = PlaceHolderImages.find((p) => p.id === product.imageId);
+  const images = product.imageIds.map(id => PlaceHolderImages.find((p) => p.id === id)).filter(Boolean);
   const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=I'm interested in ${product.name} dates.`;
 
   const handleAddToCart = () => {
@@ -40,7 +47,7 @@ function ProductDetails({ slug }: { slug: string }) {
       grade: selectedGrade,
       packSize: selectedPackSize,
       quantity: 1,
-      image: image?.imageUrl,
+      image: images[0]?.imageUrl,
     });
     toast({
       title: "Added to cart",
@@ -52,18 +59,28 @@ function ProductDetails({ slug }: { slug: string }) {
     <div className="container mx-auto px-4 py-12 md:py-16">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
         <div>
-          <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
-            {image && (
-                <Image
-                    src={image.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    data-ai-hint={image.imageHint}
-                />
-            )}
-          </div>
+          <Carousel className="w-full">
+            <CarouselContent>
+              {images.map((image, index) => (
+                image && (
+                  <CarouselItem key={index}>
+                    <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
+                      <Image
+                          src={image.imageUrl}
+                          alt={`${product.name} image ${index + 1}`}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          data-ai-hint={image.imageHint}
+                      />
+                    </div>
+                  </CarouselItem>
+                )
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2" />
+            <CarouselNext className="right-2" />
+          </Carousel>
            <div className="mt-4 flex gap-2">
                 <Badge variant="secondary">Farm-Direct</Badge>
                 <Badge variant="secondary">Export-Ready</Badge>
