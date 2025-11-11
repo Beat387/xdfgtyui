@@ -52,18 +52,18 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
     <div className="container mx-auto px-4 py-12 md:py-16">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
         <div>
-          {image && (
-            <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
-              <Image
-                src={image.imageUrl}
-                alt={product.name}
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                data-ai-hint={image.imageHint}
-              />
-            </div>
-          )}
+          <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
+            {image && (
+                <Image
+                    src={image.imageUrl}
+                    alt={product.name}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    data-ai-hint={image.imageHint}
+                />
+            )}
+          </div>
            <div className="mt-4 flex gap-2">
                 <Badge variant="secondary">Farm-Direct</Badge>
                 <Badge variant="secondary">Export-Ready</Badge>
