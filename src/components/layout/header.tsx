@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Palmtree, ChevronDown } from "lucide-react";
+import { Menu, Palmtree, ChevronDown, ShoppingCart } from "lucide-react";
 
 import { siteConfig, navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -15,10 +15,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useCart } from "@/context/cart-context";
+import { Badge } from "@/components/ui/badge";
 
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const { cart } = useCart();
   const importantPagesLinks = [
     { title: "Shop", href: "/shop" },
     { title: "Packaging", href: "/packaging" },
@@ -79,6 +82,20 @@ export function Header() {
           </DropdownMenu>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
+            <Button asChild variant="ghost" size="icon" className="relative">
+                <Link href="/cart">
+                    <ShoppingCart className="h-5 w-5" />
+                    {cart.length > 0 && (
+                        <Badge
+                        variant="destructive"
+                        className="absolute -right-2 -top-2 h-5 w-5 justify-center rounded-full p-0"
+                        >
+                        {cart.length}
+                        </Badge>
+                    )}
+                    <span className="sr-only">Shopping Cart</span>
+                </Link>
+            </Button>
            <Button asChild className="hidden md:inline-flex">
               <Link href="/shop">Shop</Link>
             </Button>

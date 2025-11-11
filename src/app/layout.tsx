@@ -7,6 +7,7 @@ import { ChatbotWidget } from '@/components/shared/chatbot-widget';
 import './globals.css';
 import { siteConfig } from '@/lib/data';
 import Script from 'next/script';
+import { CartProvider } from '@/context/cart-context';
 
 export const metadata: Metadata = {
   title: {
@@ -78,15 +79,17 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <div className="gtranslate_wrapper"></div>
-        <div className="relative flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
-        <WhatsAppButton />
-        <ChatbotWidget />
-        <Toaster />
+        <CartProvider>
+          <div className="gtranslate_wrapper"></div>
+          <div className="relative flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <WhatsAppButton />
+          <ChatbotWidget />
+          <Toaster />
+        </CartProvider>
       </body>
     </html>
   );

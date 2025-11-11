@@ -10,14 +10,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle, Package, Thermometer, ShieldCheck } from "lucide-react";
+import { CheckCircle, Package, Thermometer, ShieldCheck, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/context/cart-context";
+import { useToast } from "@/hooks/use-toast";
 
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
 export default function ProductDetailPage({ params }: { params: { slug:string } }) {
   const product = products.find((p) => p.slug === use(params).slug);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
 
   if (!product) {
     notFound();
@@ -28,6 +32,21 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
 
   const image = PlaceHolderImages.find((p) => p.id === product.imageId);
   const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=I'm interested in ${product.name} dates.`;
+
+  const handleAddToCart = () => {
+    addToCart({
+      id: `${product.slug}-${selectedGrade}-${selectedPackSize}`,
+      name: product.name,
+      grade: selectedGrade,
+      packSize: selectedPackSize,
+      quantity: 1,
+      image: image?.imageUrl,
+    });
+    toast({
+      title: "Added to cart",
+      description: `${product.name} (${selectedGrade}, ${selectedPackSize}) has been added to your cart.`,
+    });
+  };
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16">
@@ -95,7 +114,10 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button size="lg">Add to Cart</Button>
+            <Button size="lg" onClick={handleAddToCart}>
+              <ShoppingCart className="mr-2 h-5 w-5" />
+              Add to Cart
+            </Button>
             <Button size="lg" asChild variant="secondary">
               <Link href="/wholesale">Request Wholesale Quote</Link>
             </Button>
