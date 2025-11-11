@@ -51,7 +51,7 @@ export default function Home() {
               <Link href="/shop">Shop Now</Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="font-bold text-base">
-              <Link href="/wholesale">Request Wholesale Quote</Link>
+              <Link href="/contact">Contact Us</Link>
             </Button>
           </div>
         </div>
@@ -220,8 +220,8 @@ export default function Home() {
         <div className="container mx-auto px-4 py-8">
           <div className="flex flex-col md:flex-row justify-around items-center text-center md:text-left gap-6">
             <div className="text-primary-foreground">
-              <h3 className="text-2xl font-headline font-bold">Ready for a Wholesale Order?</h3>
-              <p className="text-primary-foreground/80">MOQ 50 kg. Contact us for a personalized quote.</p>
+              <h3 className="text-2xl font-headline font-bold">Have a Question?</h3>
+              <p className="text-primary-foreground/80">We're here to help. Contact us for any inquiries.</p>
             </div>
             <div className="flex gap-4">
               <Button asChild variant="secondary">

@@ -58,7 +58,7 @@ export default function PackagingPage() {
             We specialize in private labeling and custom packaging. Let's create the perfect solution for your brand.
           </p>
           <Button asChild size="lg" className="mt-6">
-            <Link href="/wholesale">Request a Wholesale Quote</Link>
+            <Link href="/contact">Contact Us For a Quote</Link>
           </Button>
         </div>
       </div>

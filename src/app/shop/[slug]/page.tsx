@@ -128,7 +128,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             <Card>
                  <CardContent className="p-6 space-y-4">
                     <p><ShieldCheck className="inline h-5 w-5 text-primary mr-2"/>The Minimum Order Quantity (MOQ) is 50 kg.</p>
-                    <p>For larger volumes and business inquiries, please <Link href="/wholesale" className="text-primary underline">request a wholesale quote</Link>.</p>
+                    <p>For larger volumes and business inquiries, please <Link href="/contact" className="text-primary underline">contact us for a quote</Link>.</p>
                 </CardContent>
             </Card>
         </TabsContent>

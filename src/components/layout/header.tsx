@@ -27,7 +27,6 @@ export function Header() {
   const importantPagesLinks = [
     { title: "Shop", href: "/shop" },
     { title: "Packaging", href: "/packaging" },
-    { title: "Wholesale", href: "/wholesale" },
     { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
     { title: "Our Farm", href: "/our-farm" },
     { title: "Policies", href: "/policies" },
@@ -131,7 +130,7 @@ export function Header() {
                 ))}
               </div>
                <Button asChild className="mt-8 w-full" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/wholesale">Request Wholesale Quote</Link>
+                <Link href="/contact">Contact Us</Link>
               </Button>
             </SheetContent>
           </Sheet>

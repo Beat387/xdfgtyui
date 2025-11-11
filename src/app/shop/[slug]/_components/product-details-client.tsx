@@ -98,7 +98,7 @@ export function ProductDetailsClient({ product, images }: ProductDetailsClientPr
             Add to Cart
         </Button>
         <Button size="lg" asChild variant="secondary">
-            <Link href="/wholesale">Request Wholesale Quote</Link>
+            <Link href="/contact">Contact for Quote</Link>
         </Button>
         <Button size="lg" asChild variant="default" className="bg-transparent hover:bg-transparent p-0">
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-md">
