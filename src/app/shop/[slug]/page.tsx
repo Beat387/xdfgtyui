@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,37 +12,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckCircle, Package, Thermometer, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
-import type { Metadata, ResolvingMetadata } from 'next';
+import { cn } from "@/lib/utils";
+
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
-
-type Props = {
-  params: { slug: string };
-};
-
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const product = products.find((p) => p.slug === params.slug);
-
-  if (!product) {
-    return {
-      title: 'Product Not Found'
-    };
-  }
-
-  return {
-    title: product.name,
-    description: product.shortDescription,
-  };
-}
-
-export async function generateStaticParams() {
-  return products.map((product) => ({
-    slug: product.slug,
-  }));
-}
 
 export default function ProductDetailPage({ params }: { params: { slug:string } }) {
   const product = products.find((p) => p.slug === params.slug);
@@ -48,9 +24,11 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
     notFound();
   }
 
+  const [selectedGrade, setSelectedGrade] = useState<string>(product.grades[0]);
+  const [selectedPackSize, setSelectedPackSize] = useState<string>(product.packSizes[0]);
+
   const image = PlaceHolderImages.find((p) => p.id === product.imageId);
   const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=I'm interested in ${product.name} dates.`;
-
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16">
@@ -82,7 +60,14 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
             <h3 className="font-semibold mb-2">Grade</h3>
             <div className="flex gap-2">
                 {product.grades.map(grade => (
-                    <Button key={grade} variant="outline" disabled>{grade}</Button>
+                    <Button 
+                        key={grade} 
+                        variant={selectedGrade === grade ? "default" : "outline"}
+                        onClick={() => setSelectedGrade(grade)}
+                        className={cn(selectedGrade === grade ? "ring-2 ring-primary ring-offset-2" : "")}
+                    >
+                        {grade}
+                    </Button>
                 ))}
             </div>
           </div>
@@ -91,14 +76,21 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
             <h3 className="font-semibold mb-2">Pack Size</h3>
             <div className="flex flex-wrap gap-2">
                 {product.packSizes.map(size => (
-                    <Button key={size} variant="outline" disabled>{size}</Button>
+                    <Button 
+                        key={size}
+                        variant={selectedPackSize === size ? "default" : "outline"}
+                        onClick={() => setSelectedPackSize(size)}
+                        className={cn(selectedPackSize === size ? "ring-2 ring-primary ring-offset-2" : "")}
+                    >
+                        {size}
+                    </Button>
                 ))}
                  <Button variant="outline" disabled>Custom</Button>
             </div>
           </div>
 
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Button size="lg" disabled>Add to Cart</Button>
+            <Button size="lg">Add to Cart</Button>
             <Button size="lg" asChild variant="secondary">
               <Link href="/wholesale">Request Wholesale Quote</Link>
             </Button>
@@ -159,3 +151,30 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
     </div>
   );
 }
+
+// NOTE: Metadata generation should be in a separate file or handled differently
+// for client components. For now, we'll keep the dynamic metadata generation logic
+// commented out to allow the page to render on the client.
+// export async function generateMetadata(
+//   { params }: Props,
+//   parent: ResolvingMetadata
+// ): Promise<Metadata> {
+//   const product = products.find((p) => p.slug === params.slug);
+
+//   if (!product) {
+//     return {
+//       title: 'Product Not Found'
+//     };
+//   }
+
+//   return {
+//     title: product.name,
+//     description: product.shortDescription,
+//   };
+// }
+
+// export async function generateStaticParams() {
+//   return products.map((product) => ({
+//     slug: product.slug,
+//   }));
+// }
