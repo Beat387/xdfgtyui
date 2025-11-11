@@ -24,6 +24,7 @@ export function Header() {
     { title: "Packaging", href: "/packaging" },
     { title: "Wholesale", href: "/wholesale" },
     { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
+    { title: "Our Farm", href: "/our-farm" },
     { title: "Policies", href: "/policies" },
     { title: "Contact", href: "/contact" },
   ];
