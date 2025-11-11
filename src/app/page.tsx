@@ -186,7 +186,7 @@ export default function Home() {
                     </a>
                 </Button>
                 <Button asChild size="lg" variant="secondary">
-                     <a href="/Alharby-Dates-Catalogue-UR.pdf" download>
+                     <a href="https://drive.google.com/file/d/1PmqbhyqqqPsA7LvJjUM965VwkWMI0ab7/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                         <Download className="mr-2 h-5 w-5" />
                         Download (Urdu)
                     </a>
