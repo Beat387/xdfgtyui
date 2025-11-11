@@ -1,15 +1,14 @@
 
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { products, incoterms } from "@/lib/data";
+import { products, incoterms, siteConfig } from "@/lib/data";
 import {
   Select,
   SelectContent,
@@ -18,10 +17,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { submitWholesaleQuote, type FormState } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2 } from "lucide-react";
+import { WhatsAppButton } from "@/components/shared/whatsapp-button";
+import Image from "next/image";
 
 const wholesaleQuoteSchema = z.object({
   company: z.string().min(2, "Company name is required"),
@@ -38,75 +37,92 @@ const wholesaleQuoteSchema = z.object({
   message: z.string().optional(),
 });
 
-function SubmitButton() {
-    const { pending } = useFormStatus();
-    return (
-        <Button type="submit" disabled={pending} className="w-full">
-            {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            Request Quote
-        </Button>
-    );
-}
+type QuoteFormData = z.infer<typeof wholesaleQuoteSchema>;
+
 
 export function QuoteForm() {
-  const [state, formAction] = useFormState<FormState, FormData>(submitWholesaleQuote, {
-    message: "",
-    success: false,
-  });
+    const { toast } = useToast();
+    const formRef = useRef<HTMLFormElement>(null);
 
-  const { toast } = useToast();
-  const formRef = useRef<HTMLFormElement>(null);
+    const { register, handleSubmit, formState: { errors }, reset } = useForm<QuoteFormData>({
+        resolver: zodResolver(wholesaleQuoteSchema),
+        defaultValues: {
+          company: "",
+          country: "",
+          contactEmail: "",
+          contactWhatsapp: "",
+          varieties: [],
+          quantity: 50,
+          packaging: "5 kg carton",
+          incoterms: "FOB",
+          destination: "",
+          message: "",
+        },
+    });
 
-  const form = useForm<z.infer<typeof wholesaleQuoteSchema>>({
-    resolver: zodResolver(wholesaleQuoteSchema),
-    defaultValues: {
-      company: "",
-      country: "",
-      contactEmail: "",
-      contactWhatsapp: "",
-      varieties: [],
-      quantity: 50,
-      packaging: "5 kg carton",
-      incoterms: "FOB",
-      destination: "",
-      message: "",
-    },
-  });
+    const onSubmit = (data: QuoteFormData) => {
+        try {
+            const header = "New Wholesale Quote Request:\n==========================\n";
+            const details = [
+                `Company: ${data.company}`,
+                `Country: ${data.country}`,
+                `Email: ${data.contactEmail}`,
+                data.contactWhatsapp ? `WhatsApp: ${data.contactWhatsapp}` : null,
+                `\nVarieties & Grades:\n- ${data.varieties.join('\n- ')}`,
+                `\nTotal Quantity: ${data.quantity} kg`,
+                `Packaging: ${data.packaging}`,
+                `Destination: ${data.destination}`,
+                `Incoterms: ${data.incoterms}`,
+                data.message ? `\nMessage: ${data.message}` : null,
+            ].filter(Boolean).join('\n');
 
-  useEffect(() => {
-    if (state.message) {
-      toast({
-        title: state.success ? "Success!" : "Error",
-        description: state.message,
-        variant: state.success ? "default" : "destructive",
-      });
-      if (state.success) {
-        form.reset();
-        formRef.current?.reset();
-      }
-    }
-  }, [state, toast, form]);
+            const footer = "\n\nPlease provide a quote with shipping options.";
+            const message = encodeURIComponent(header + details + footer);
+            const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, '')}?text=${message}`;
+
+            window.open(whatsappLink, '_blank');
+
+            toast({
+                title: "Quote Request Prepared",
+                description: "Please send the pre-filled message in WhatsApp.",
+            });
+
+            reset();
+            formRef.current?.reset();
+
+        } catch (e: any) {
+             toast({
+                title: "Error",
+                description: "Could not generate WhatsApp message. Please try again.",
+                variant: "destructive",
+            });
+            console.error(e);
+        }
+    };
 
   return (
     <Card>
       <CardContent className="p-6 md:p-8">
-        <form ref={formRef} action={formAction} className="space-y-8">
+        <form ref={formRef} onSubmit={handleSubmit(onSubmit)} className="space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <label htmlFor="company">Company</label>
-                    <Input id="company" name="company" placeholder="Your Company Name" required />
+                    <Input id="company" {...register("company")} placeholder="Your Company Name" />
+                    {errors.company && <p className="text-sm text-destructive">{errors.company.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor="country">Country</label>
-                    <Input id="country" name="country" placeholder="Your Country" required />
+                    <Input id="country" {...register("country")} placeholder="Your Country" />
+                     {errors.country && <p className="text-sm text-destructive">{errors.country.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor="contactEmail">Contact Email</label>
-                    <Input id="contactEmail" name="contactEmail" type="email" placeholder="your@email.com" required />
+                    <Input id="contactEmail" type="email" {...register("contactEmail")} placeholder="your@email.com" />
+                    {errors.contactEmail && <p className="text-sm text-destructive">{errors.contactEmail.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor="contactWhatsapp">Contact WhatsApp (Optional)</label>
-                    <Input id="contactWhatsapp" name="contactWhatsapp" placeholder="+1234567890" />
+                    <Input id="contactWhatsapp" {...register("contactWhatsapp")} placeholder="+1234567890" />
                 </div>
             </div>
 
@@ -118,7 +134,7 @@ export function QuoteForm() {
                       <span className="font-semibold text-sm">{product.name}</span>
                       {product.grades.map(grade => (
                         <div key={`${product.slug}-${grade}`} className="flex items-center space-x-2">
-                            <Checkbox id={`${product.slug}-${grade}`} name="varieties" value={`${product.name} - ${grade}`}/>
+                            <Checkbox id={`${product.slug}-${grade}`} value={`${product.name} - ${grade}`} {...register("varieties")} />
                             <label htmlFor={`${product.slug}-${grade}`} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                                 {grade}
                             </label>
@@ -127,17 +143,22 @@ export function QuoteForm() {
                     </div>
                   ))}
               </div>
+               {errors.varieties && <p className="text-sm text-destructive">{errors.varieties.message}</p>}
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <label htmlFor="quantity">Quantity (kg)</label>
-                    <Input id="quantity" name="quantity" type="number" min="50" defaultValue="50" required />
-                    <p className="text-sm text-muted-foreground">MOQ is 50 kg.</p>
+                    <Input id="quantity" type="number" min="50" {...register("quantity")} />
+                    {errors.quantity ? (
+                         <p className="text-sm text-destructive">{errors.quantity.message}</p>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">MOQ is 50 kg.</p>
+                    )}
                 </div>
                  <div className="space-y-2">
                     <label htmlFor="packaging">Packaging</label>
-                    <Select name="packaging" defaultValue="5 kg carton">
+                    <Select defaultValue="5 kg carton" onValueChange={(value) => form.setValue('packaging', value)}>
                         <SelectTrigger id="packaging">
                             <SelectValue placeholder="Select packaging" />
                         </SelectTrigger>
@@ -151,11 +172,12 @@ export function QuoteForm() {
                 </div>
                  <div className="space-y-2">
                     <label htmlFor="destination">Destination Port/Airport</label>
-                    <Input id="destination" name="destination" placeholder="e.g., Port of New York" required />
+                    <Input id="destination" {...register("destination")} placeholder="e.g., Port of New York" />
+                     {errors.destination && <p className="text-sm text-destructive">{errors.destination.message}</p>}
                 </div>
                 <div className="space-y-2">
                     <label htmlFor="incoterms">Incoterms</label>
-                    <Select name="incoterms" defaultValue="FOB">
+                     <Select defaultValue="FOB" onValueChange={(value) => form.setValue('incoterms', value)}>
                         <SelectTrigger id="incoterms">
                             <SelectValue placeholder="Select Incoterms" />
                         </Trigger>
@@ -168,17 +190,14 @@ export function QuoteForm() {
 
             <div className="space-y-2">
                 <label htmlFor="message">Message / Upload Logo</label>
-                <Textarea id="message" name="message" placeholder="Include any special requests, or describe your private label needs here. You can also mention if you want to upload a logo."/>
+                <Textarea id="message" {...register("message")} placeholder="Include any special requests, or describe your private label needs here. You can also mention if you want to upload a logo."/>
                 <p className="text-sm text-muted-foreground">We'll contact you for logo files if needed.</p>
             </div>
             
-            <SubmitButton />
-             {state.success && (
-                <p className="text-sm font-medium text-green-600">{state.message}</p>
-            )}
-             {!state.success && state.message &&(
-                <p className="text-sm font-medium text-destructive">{state.message}</p>
-            )}
+            <Button type="submit" className="w-full flex items-center gap-2">
+                <Image src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqw535Z7Ejxwznb2EDA7oqUo4EQ7bmdzqe_HY1D5Ca2HC7BzxaZulSpkKNBzaZJgA-JDMjtLgbgYMAZnkq-Ep4BKwQmxQEhfuyGURhjtT0FrnUjLf-3kPGo6R0SBMQGHatbgn534qbqXE-fCFhNfLIZUnRbGTQUkjtmNFLGXxQobf01FluUV0-6uPm_bg/s320/whatsapp-logo_4406163.png" alt="WhatsApp" width={20} height={20} />
+                Request Quote on WhatsApp
+            </Button>
         </form>
       </CardContent>
     </Card>
