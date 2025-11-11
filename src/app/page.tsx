@@ -7,6 +7,7 @@ import placeholderData from '@/lib/placeholder-images.json';
 import { products, whyChooseUs, packagingOptions, pricing, siteConfig } from '@/lib/data';
 import { ProductCard } from '@/components/shared/product-card';
 import type { Metadata } from 'next';
+import { Download } from 'lucide-react';
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
@@ -169,6 +170,31 @@ export default function Home() {
             </div>
         </div>
     </section>
+
+    {/* Catalogue Downloader */}
+    <section className="py-16 lg:py-24 bg-background">
+        <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-headline font-bold text-secondary">Download Our Catalogue</h2>
+                <p className="mt-2 text-lg text-muted-foreground">Get our full product catalogue in your preferred language.</p>
+            </div>
+            <div className="flex justify-center gap-4">
+                <Button asChild size="lg">
+                    <a href="/Alharby-Dates-Catalogue-EN.pdf" download>
+                        <Download className="mr-2 h-5 w-5" />
+                        Download (English)
+                    </a>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                     <a href="/Alharby-Dates-Catalogue-UR.pdf" download>
+                        <Download className="mr-2 h-5 w-5" />
+                        Download (Urdu)
+                    </a>
+                </Button>
+            </div>
+        </div>
+    </section>
+
 
       {/* Farm Banner */}
       <section className="relative h-64 bg-gray-800">
