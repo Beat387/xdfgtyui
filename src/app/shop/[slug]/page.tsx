@@ -28,13 +28,14 @@ const { placeholderImages: PlaceHolderImages } = placeholderData;
 
 function ProductDetails({ slug }: { slug: string }) {
   const product = products.find((p) => p.slug === slug);
-  
+
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
   if (!product) {
     notFound();
   }
-  
-  const { addToCart } = useCart();
-  const { toast } = useToast();
+
   const [selectedGrade, setSelectedGrade] = useState<string>(product.grades[0]);
   const [selectedPackSize, setSelectedPackSize] = useState<string>(product.packSizes[0]);
 
@@ -80,8 +81,12 @@ function ProductDetails({ slug }: { slug: string }) {
                 )
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2" />
-            <CarouselNext className="right-2" />
+            {images.length > 1 && (
+                <>
+                    <CarouselPrevious className="left-2" />
+                    <CarouselNext className="right-2" />
+                </>
+            )}
           </Carousel>
            <div className="mt-4 flex gap-2">
                 <Badge variant="secondary">Farm-Direct</Badge>
@@ -92,13 +97,13 @@ function ProductDetails({ slug }: { slug: string }) {
         <div>
           <h1 className="text-4xl md:text-5xl font-headline font-bold">{product.name}</h1>
           <p className="mt-4 text-lg text-muted-foreground">{product.description}</p>
-          
+
           <div className="mt-8">
             <h3 className="font-semibold mb-2">Grade</h3>
             <div className="flex gap-2">
                 {product.grades.map(grade => (
-                    <Button 
-                        key={grade} 
+                    <Button
+                        key={grade}
                         variant={selectedGrade === grade ? "default" : "outline"}
                         onClick={() => setSelectedGrade(grade)}
                         className={cn(selectedGrade === grade ? "ring-2 ring-primary ring-offset-2" : "")}
@@ -108,12 +113,12 @@ function ProductDetails({ slug }: { slug: string }) {
                 ))}
             </div>
           </div>
-          
+
           <div className="mt-6">
             <h3 className="font-semibold mb-2">Pack Size</h3>
             <div className="flex flex-wrap gap-2">
                 {product.packSizes.map(size => (
-                    <Button 
+                    <Button
                         key={size}
                         variant={selectedPackSize === size ? "default" : "outline"}
                         onClick={() => setSelectedPackSize(size)}
@@ -122,7 +127,7 @@ function ProductDetails({ slug }: { slug: string }) {
                         {size}
                     </Button>
                 ))}
-                 <Button 
+                 <Button
                     variant={selectedPackSize === 'Custom' ? "default" : "outline"}
                     onClick={() => setSelectedPackSize('Custom')}
                     className={cn(selectedPackSize === 'Custom' ? "ring-2 ring-primary ring-offset-2" : "")}
@@ -200,16 +205,13 @@ function ProductDetails({ slug }: { slug: string }) {
 
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
-  // The 'use' hook should be called at the top level of the component.
-  const resolvedParams = use(params);
-  
-  // Now that the promise is resolved, we can render the component that needs the slug.
-  // We check if slug exists to avoid passing undefined.
+  const resolvedParams = use(Promise.resolve(params));
+
   if (!resolvedParams.slug) {
-    // This could happen if the params are unexpectedly empty.
-    // You might want to handle this case, e.g., by showing a loading state or an error.
     return notFound();
   }
-  
+
   return <ProductDetails slug={resolvedParams.slug} />;
 }
+
+    
