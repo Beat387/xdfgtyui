@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Alharby Dates website, authenticated via Google Sign-In.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "googleId": {
+          "type": "string",
+          "description": "The user's Google ID. This is the unique identifier provided by Google."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address obtained from Google.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name, as provided by Google."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name, as provided by Google."
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL of the user's profile picture from Google.",
+          "format": "uri"
+        },
+        "dateJoined": {
+          "type": "string",
+          "description": "The date and time the user joined the website.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "googleId",
+        "email",
+        "firstName",
+        "lastName",
+        "profilePictureUrl",
+        "dateJoined"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information, including Google ID, email, name, profile picture, and join date. Path-based ownership ensures only the authenticated user can access their own profile data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching the Firebase Auth UID."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure prioritizes authorization independence and simplifies security rules. The primary entity is `User`, stored in the `/users/{userId}` collection. This path-based ownership ensures that each user's data is isolated and secure. The user document contains all necessary information for authorization, eliminating the need for `get()` calls in security rules. This design supports secure `list` operations as access control is directly tied to the user's path."
+  }
+}

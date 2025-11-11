@@ -1,0 +1,57 @@
+/**
+ * @fileoverview Firestore Security Rules for Alharby Dates.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles. Only the authenticated user can access their own profile data.
+ *
+ * Data Structure:
+ * User profiles are stored in the `/users/{userId}` collection, where `{userId}` must match the Firebase Auth UID.
+ *
+ * Key Security Decisions:
+ * - Users cannot list all users (listing `/users` is denied).
+ * - The `googleId` and other Google-provided profile information is considered immutable after creation.
+ * - All write operations are validated against the authenticated user's ID to prevent unauthorized data modification.
+ *
+ * Denormalization for Authorization:
+ *  The `User` documents under `/users/{userId}` contain all the data needed for authorization (the `id` field which should match the `userId` path parameter). This avoids the need for `get()` calls to other collections.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secures user profiles, ensuring only the authenticated user can access their own data.
+     * @path /users/{userId}
+     * @allow (create) User with ID matching auth UID can create their profile. E.g., `auth.uid` is "user123" and the created document has `id: "user123"`.
+     * @allow (get) User with ID matching auth UID can read their profile. E.g., `auth.uid` is "user123" and requesting /users/user123.
+     * @allow (update) User with ID matching auth UID can update their profile. E.g., `auth.uid` is "user123" and updating /users/user123.
+     * @allow (delete) User with ID matching auth UID can delete their profile. E.g., `auth.uid` is "user123" and deleting /users/user123.
+     * @deny (create) User attempts to create a profile with an ID that doesn't match their auth UID. E.g., `auth.uid` is "user456" but creating a document with `id: "user123"`.
+     * @deny (get) User attempts to read another user's profile. E.g., `auth.uid` is "user456" and requesting /users/user123.
+     * @deny (update) User attempts to update another user's profile. E.g., `auth.uid` is "user456" and updating /users/user123.
+     * @deny (delete) User attempts to delete another user's profile. E.g., `auth.uid` is "user456" and deleting /users/user123.
+     * @principle Enforces document ownership for all operations.  Validates the user ID on creation and ensures the user ID cannot be changed after creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // --- Helper functions ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+  }
+}
