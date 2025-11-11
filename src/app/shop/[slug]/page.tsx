@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, use } from "react";
@@ -199,6 +200,16 @@ function ProductDetails({ slug }: { slug: string }) {
 
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
+  // The 'use' hook should be called at the top level of the component.
   const resolvedParams = use(params);
+  
+  // Now that the promise is resolved, we can render the component that needs the slug.
+  // We check if slug exists to avoid passing undefined.
+  if (!resolvedParams.slug) {
+    // This could happen if the params are unexpectedly empty.
+    // You might want to handle this case, e.g., by showing a loading state or an error.
+    return notFound();
+  }
+  
   return <ProductDetails slug={resolvedParams.slug} />;
 }

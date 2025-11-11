@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -61,7 +62,7 @@ export function Header() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-1 text-sm font-medium text-foreground/60 hover:text-primary px-0">
-                Important Pages
+                More
                 <ChevronDown className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -71,7 +72,7 @@ export function Header() {
                     <Link
                     href={link.href}
                     className={cn(
-                        "transition-colors hover:text-primary",
+                        "transition-colors hover:text-primary w-full justify-start",
                         pathname === link.href ? "text-foreground font-semibold" : "text-foreground/60"
                     )}
                     >
@@ -115,7 +116,7 @@ export function Header() {
                 <span className="font-bold">{siteConfig.name}</span>
               </Link>
               <div className="flex flex-col space-y-3">
-                {navLinks.map((link) => (
+                {[...regularNavLinks, ...importantPagesLinks].map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
