@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Palmtree } from "lucide-react";
 import { siteConfig, navLinks } from "@/lib/data";
-import { FacebookIcon, TiktokIcon } from "@/components/icons";
 
 export function Footer() {
   const policyLinks = navLinks.filter(link => link.title === "Policies");
@@ -20,26 +19,6 @@ export function Footer() {
             <p className="text-sm text-secondary-foreground/70">
               Premium farm-direct dates from Madinah, Saudi Arabia.
             </p>
-            <div className="flex space-x-4 mt-4">
-              <a
-                href={siteConfig.socials.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-secondary-foreground/70 hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <FacebookIcon className="h-6 w-6" />
-              </a>
-              <a
-                href={siteConfig.socials.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-secondary-foreground/70 hover:text-primary transition-colors"
-                aria-label="TikTok"
-              >
-                <TiktokIcon className="h-6 w-6" />
-              </a>
-            </div>
           </div>
           <div>
             <h3 className="font-headline font-semibold mb-4">Quick Links</h3>
