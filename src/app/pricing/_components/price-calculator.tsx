@@ -79,7 +79,7 @@ export function PriceCalculator({ pricingData }: PriceCalculatorProps) {
   };
 
   return (
-    <Card className="mb-12">
+    <Card className="my-12">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 font-headline">
           <Calculator className="h-6 w-6 text-primary" />

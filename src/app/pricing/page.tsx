@@ -10,6 +10,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { pricing } from "@/lib/data";
 import type { Metadata } from 'next';
+import { PriceCalculator } from "./_components/price-calculator";
 
 export const metadata: Metadata = {
   title: 'Pricing (USD/kg)',
@@ -64,6 +65,8 @@ export default function PricingPage() {
             </Table>
           </CardContent>
         </Card>
+
+        <PriceCalculator pricingData={pricing} />
       </div>
     </div>
   );
