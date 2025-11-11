@@ -68,6 +68,7 @@ export function QuoteForm() {
       quantity: 50,
       packaging: "5 kg carton",
       incoterms: "FOB",
+      destination: "",
       message: "",
     },
   });
