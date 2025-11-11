@@ -24,7 +24,7 @@ export default function PackagingPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {packagingOptions.map((option) => {
             const image = PlaceHolderImages.find(p => p.id === option.imageId);
             return (
@@ -37,7 +37,7 @@ export default function PackagingPage() {
                       fill
                       className="object-cover"
                       data-ai-hint={image.imageHint}
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                   </div>
                 )}

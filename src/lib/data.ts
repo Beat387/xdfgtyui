@@ -97,6 +97,7 @@ export const whyChooseUs: WhyChooseUs[] = [
 export const packagingOptions = [
     { title: "Retail Pouches", description: "Convenient, resealable pouches in 1 kg, 500g and 250g sizes.", imageId: "packaging-pouch" },
     { title: "Bulk Cartons", description: "Sturdy cartons for wholesale, available in 5 kg and 10 kg.", imageId: "packaging-carton" },
+    { title: "Premium Gift Box", description: "An elegant 1 kg premium box, perfect for gifting.", imageId: "packaging-gift-box" },
     { title: "Private Label", description: "Your brand, our premium dates. We work with you on custom designs.", imageId: "packaging-private-label" },
 ];
 
