@@ -11,7 +11,6 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckCircle, Package, Thermometer, ShieldCheck } from "lucide-react";
-import { WhatsAppIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
 
@@ -85,7 +84,13 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
                         {size}
                     </Button>
                 ))}
-                 <Button variant="outline" disabled>Custom</Button>
+                 <Button 
+                    variant={selectedPackSize === 'Custom' ? "default" : "outline"}
+                    onClick={() => setSelectedPackSize('Custom')}
+                    className={cn(selectedPackSize === 'Custom' ? "ring-2 ring-primary ring-offset-2" : "")}
+                 >
+                    Custom
+                </Button>
             </div>
           </div>
 
@@ -94,9 +99,9 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
             <Button size="lg" asChild variant="secondary">
               <Link href="/wholesale">Request Wholesale Quote</Link>
             </Button>
-            <Button size="lg" asChild variant="default" className="bg-[#25D366] hover:bg-[#128C7E] text-white">
-               <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon className="mr-2 h-5 w-5"/>
+            <Button size="lg" asChild variant="default" className="bg-transparent hover:bg-transparent p-0">
+               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-md">
+                 <Image src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqw535Z7Ejxwznb2EDA7oqUo4EQ7bmdzqe_HY1D5Ca2HC7BzxaZulSpkKNBzaZJgA-JDMjtLgbgYMAZnkq-Ep4BKwQmxQEhfuyGURhjtT0FrnUjLf-3kPGo6R0SBMQGHatbgn534qbqXE-fCFhNfLIZUnRbGTQUkjtmNFLGXxQobf01FluUV0-6uPm_bg/s320/whatsapp-logo_4406163.png" alt="WhatsApp" width={20} height={20} />
                 WhatsApp
               </a>
             </Button>
