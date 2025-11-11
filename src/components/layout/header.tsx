@@ -24,6 +24,8 @@ export function Header() {
     { title: "Packaging", href: "/packaging" },
     { title: "Wholesale", href: "/wholesale" },
     { title: "Worldwide Shipping Rates (SPL)", href: "/shipping-rates" },
+    { title: "Policies", href: "/policies" },
+    { title: "Contact", href: "/contact" },
   ];
   const regularNavLinks = navLinks.filter(
     (link) => !importantPagesLinks.some((imp) => imp.href === link.href)
