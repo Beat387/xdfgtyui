@@ -19,7 +19,6 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "@/components/ui/card";
-import { WhatsAppButton } from "@/components/shared/whatsapp-button";
 import Image from "next/image";
 
 const wholesaleQuoteSchema = z.object({
@@ -44,7 +43,7 @@ export function QuoteForm() {
     const { toast } = useToast();
     const formRef = useRef<HTMLFormElement>(null);
 
-    const { register, handleSubmit, formState: { errors }, reset } = useForm<QuoteFormData>({
+    const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<QuoteFormData>({
         resolver: zodResolver(wholesaleQuoteSchema),
         defaultValues: {
           company: "",
@@ -158,7 +157,7 @@ export function QuoteForm() {
                 </div>
                  <div className="space-y-2">
                     <label htmlFor="packaging">Packaging</label>
-                    <Select defaultValue="5 kg carton" onValueChange={(value) => form.setValue('packaging', value)}>
+                    <Select defaultValue="5 kg carton" onValueChange={(value) => setValue('packaging', value)}>
                         <SelectTrigger id="packaging">
                             <SelectValue placeholder="Select packaging" />
                         </SelectTrigger>
@@ -177,7 +176,7 @@ export function QuoteForm() {
                 </div>
                 <div className="space-y-2">
                     <label htmlFor="incoterms">Incoterms</label>
-                     <Select defaultValue="FOB" onValueChange={(value) => form.setValue('incoterms', value)}>
+                     <Select defaultValue="FOB" onValueChange={(value) => setValue('incoterms', value)}>
                         <SelectTrigger id="incoterms">
                             <SelectValue placeholder="Select Incoterms" />
                         </Trigger>
