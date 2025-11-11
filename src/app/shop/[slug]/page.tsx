@@ -41,13 +41,14 @@ function ProductDetails({ slug }: { slug: string }) {
   const whatsappLink = `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}?text=I'm interested in ${product.name} dates.`;
 
   const handleAddToCart = () => {
+    const cartItemImage = images.length > 0 ? images[0] : undefined;
     addToCart({
       id: `${product.slug}-${selectedGrade}-${selectedPackSize}`,
       name: product.name,
       grade: selectedGrade,
       packSize: selectedPackSize,
       quantity: 1,
-      image: images[0]?.imageUrl,
+      image: cartItemImage?.imageUrl,
     });
     toast({
       title: "Added to cart",
