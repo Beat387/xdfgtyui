@@ -2,14 +2,12 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { products, siteConfig } from "@/lib/data";
+import { products } from "@/lib/data";
 import placeholderData from "@/lib/placeholder-images.json";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle, Package, Thermometer, ShieldCheck, ShoppingCart } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { CheckCircle, Package, Thermometer, ShieldCheck } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -21,6 +19,28 @@ import { ProductDetailsClient } from "./_components/product-details-client";
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
+type PlaceholderImage = {
+    id: string;
+    description: string;
+    imageUrl: string;
+    imageHint: string;
+};
+
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const product = products.find((p) => p.slug === params.slug);
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+    };
+  }
+
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}
+
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
   const product = products.find((p) => p.slug === params.slug);
 
@@ -28,7 +48,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     notFound();
   }
 
-  const images = product.imageIds.map(id => PlaceHolderImages.find((p) => p.id === id)).filter(Boolean);
+  const images = product.imageIds.map(id => PlaceHolderImages.find((p) => p.id === id)).filter(Boolean) as PlaceholderImage[];
 
   return (
     <div className="container mx-auto px-4 py-12 md:py-16">
@@ -37,8 +57,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <Carousel className="w-full">
             <CarouselContent>
               {images.map((image, index) => (
-                image && (
-                  <CarouselItem key={index}>
+                <CarouselItem key={index}>
                     <div className="aspect-square relative rounded-lg overflow-hidden border shadow-sm">
                       <Image
                           src={image.imageUrl}
@@ -50,7 +69,6 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                       />
                     </div>
                   </CarouselItem>
-                )
               ))}
             </CarouselContent>
             {images.length > 1 && (
@@ -67,7 +85,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             </div>
         </div>
 
-        <ProductDetailsClient product={product} images={images as any} />
+        <ProductDetailsClient product={product} images={images} />
 
       </div>
 
