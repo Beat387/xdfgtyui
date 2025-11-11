@@ -180,7 +180,7 @@ export default function Home() {
             </div>
             <div className="flex justify-center gap-4">
                 <Button asChild size="lg">
-                    <a href="/Alharby-Dates-Catalogue-EN.pdf" download>
+                    <a href="https://drive.google.com/file/d/1S0DOJ8sB6nHhj5VxBooPS5z4wZp9gob8/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                         <Download className="mr-2 h-5 w-5" />
                         Download (English)
                     </a>
