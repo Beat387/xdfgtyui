@@ -145,7 +145,7 @@ export function PriceCalculator({ pricingData }: PriceCalculatorProps) {
             {error && (
                 <p className="text-sm text-destructive">{error} {error.includes('quote') && <Link href="/wholesale" className="underline">Request a Quote</Link>}</p>
             )}
-             <p className="text-xs text-muted-foreground pt-2">This is an estimate. Final price may vary. Shipping is free.</p>
+             <p className="text-xs text-muted-foreground pt-2">This is an estimate. Final price may vary. Shipping is quoted separately.</p>
         </CardFooter>
       )}
     </Card>
