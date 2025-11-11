@@ -2,7 +2,7 @@
 
 import { siteConfig } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/icons";
+import Image from 'next/image';
 import {
   Tooltip,
   TooltipContent,
@@ -25,9 +25,15 @@ export function WhatsAppButton() {
             <Button
               variant="default"
               size="icon"
-              className="h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#128C7E] text-white"
+              className="h-14 w-14 rounded-full shadow-lg bg-transparent hover:bg-transparent p-0 overflow-hidden"
             >
-              <WhatsAppIcon className="h-7 w-7" />
+              <Image
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqw535Z7Ejxwznb2EDA7oqUo4EQ7bmdzqe_HY1D5Ca2HC7BzxaZulSpkKNBzaZJgA-JDMjtLgbgYMAZnkq-Ep4BKwQmxQEhfuyGURhjtT0FrnUjLf-3kPGo6R0SBMQGHatbgn534qbqXE-fCFhNfLIZUnRbGTQUkjtmNFLGXxQobf01FluUV0-6uPm_bg/s320/whatsapp-logo_4406163.png"
+                alt="WhatsApp"
+                width={56}
+                height={56}
+                className="object-cover"
+              />
             </Button>
           </a>
         </TooltipTrigger>
