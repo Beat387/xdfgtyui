@@ -18,8 +18,8 @@ import { useToast } from "@/hooks/use-toast";
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
-export default function ProductDetailPage({ params }: { params: { slug:string } }) {
-  const product = products.find((p) => p.slug === use(params).slug);
+function ProductDetails({ slug }: { slug: string }) {
+  const product = products.find((p) => p.slug === slug);
   const { addToCart } = useCart();
   const { toast } = useToast();
 
@@ -179,29 +179,8 @@ export default function ProductDetailPage({ params }: { params: { slug:string } 
   );
 }
 
-// NOTE: Metadata generation should be in a separate file or handled differently
-// for client components. For now, we'll keep the dynamic metadata generation logic
-// commented out to allow the page to render on the client.
-// export async function generateMetadata(
-//   { params }: Props,
-//   parent: ResolvingMetadata
-// ): Promise<Metadata> {
-//   const product = products.find((p) => p.slug === params.slug);
 
-//   if (!product) {
-//     return {
-//       title: 'Product Not Found'
-//     };
-//   }
-
-//   return {
-//     title: product.name,
-//     description: product.shortDescription,
-//   };
-// }
-
-// export async function generateStaticParams() {
-//   return products.map((product) => ({
-//     slug: product.slug,
-//   }));
-// }
+export default function ProductDetailPage({ params }: { params: { slug: string } }) {
+  const resolvedParams = use(params);
+  return <ProductDetails slug={resolvedParams.slug} />;
+}
