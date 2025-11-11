@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useState, use } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
 export default function ProductDetailPage({ params }: { params: { slug:string } }) {
-  const product = products.find((p) => p.slug === params.slug);
+  const product = products.find((p) => p.slug === use(params).slug);
 
   if (!product) {
     notFound();
