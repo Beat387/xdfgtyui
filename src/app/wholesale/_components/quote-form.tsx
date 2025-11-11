@@ -87,8 +87,9 @@ export function QuoteForm() {
             });
 
             reset();
-            formRef.current?.reset();
-
+            if(formRef.current) {
+                formRef.current.reset();
+            }
         } catch (e: any) {
              toast({
                 title: "Error",
