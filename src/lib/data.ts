@@ -35,7 +35,7 @@ export const products: Product[] = [
     {
         name: "Ajwa Dates",
         slug: "ajwa",
-        imageIds: ["ajwa-dates", "ajwa-dates-2", "ajwa-dates-3", "ajwa-dates-4", "ajwa-dates-5", "ajwa-dates-6"],
+        imageIds: ["ajwa-dates", "ajwa-dates-2", "ajwa-dates-3", "ajwa-dates-4", "ajwa-dates-5", "ajwa-dates-6", "ajwa-dates-7", "ajwa-dates-8"],
         benefit: "A revered date with a fine texture and fruity taste.",
         description: "Ajwa dates are a celebrated variety from Madinah, known for their soft, luscious texture and a fine, fruity flavor. They are darker in color and have a unique, rounded shape. Ajwa dates hold a special place in Islamic tradition.",
         grades: ["Grade 1", "Grade 2"],
@@ -55,7 +55,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Muftal Dates",
         slug: "sukkary-muftal",
-        imageIds: ["sukkary-muftal-dates"],
+        imageIds: ["sukkary-muftal-dates", "sukkary-muftal-2"],
         benefit: "Crisp, sweet, and perfect for a natural energy boost.",
         description: "Sukkary dates, often called 'Royal Dates', are famous for their golden, light, and melt-in-your-mouth quality. The Muftal variety is firm and crisp, offering a unique sweetness that is both satisfying and not overpowering.",
         grades: ["Grade 1", "Grade 2"],
