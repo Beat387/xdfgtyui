@@ -70,7 +70,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Rutab Dates",
         slug: "sukkary-rutab",
-        imageIds: ["sukkary-rutab-dates"],
+        imageIds: ["sukkary-rutab-dates", "sukkary-rutab-dates-2"],
         benefit: "Fresh and soft, a true melt-in-your-mouth experience.",
         description: "The Rutab stage of Sukkary dates is when they are fresh, soft, and exceptionally moist. They are incredibly sweet and creamy, offering a luxurious experience. Best stored refrigerated to maintain freshness.",
         grades: ["Grade 1", "Grade 2"],
