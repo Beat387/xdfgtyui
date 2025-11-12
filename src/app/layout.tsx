@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
@@ -18,6 +19,10 @@ export const metadata: Metadata = {
   description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
   icons: {
     icon: '/favicon.ico',
+  },
+  viewport: {
+    width: 1024,
+    userScalable: false,
   },
 };
 

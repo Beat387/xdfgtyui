@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -78,6 +79,10 @@
 @layer base {
   * {
     @apply border-border;
+  }
+  html, body {
+    min-width: 1024px;
+    overflow-x: auto;
   }
   body {
     @apply bg-background text-foreground;
