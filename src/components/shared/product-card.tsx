@@ -17,8 +17,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const image = PlaceHolderImages.find(p => p.id === product.imageIds[0]);
 
   return (
-    <Link href={`/shop/${product.slug}`} className="group block h-full">
-      <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105">
+    <Link href={`/shop/${product.slug}`} className="group block h-full transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-xl rounded-lg">
+      <Card className="flex h-full flex-col overflow-hidden">
         <CardHeader className="p-0">
           {image && (
             <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden">
