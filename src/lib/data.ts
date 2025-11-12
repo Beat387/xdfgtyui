@@ -6,7 +6,7 @@ export const siteConfig = {
     description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
     contact: {
         whatsapp: "+966 53 017 2025",
-        email: "Alharbyhassan54@gmail.com",
+        email: "Alharbydatesfarm@gmail.com",
     },
     socials: {
         facebook: "https://www.facebook.com/Alharbydatesfarm",

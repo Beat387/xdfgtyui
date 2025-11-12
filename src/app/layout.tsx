@@ -36,7 +36,7 @@ export default function RootLayout({
       '@type': 'ContactPoint',
       telephone: '+966-53-017-2025',
       contactType: 'Customer Service',
-      email: 'Alharbyhassan54@gmail.com',
+      email: 'Alharbydatesfarm@gmail.com',
     },
     sameAs: [
       'https://www.facebook.com/Alharbydatesfarm',
