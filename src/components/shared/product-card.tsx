@@ -38,6 +38,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <Link href={`/shop/${product.slug}`} className="hover:text-primary transition-colors">{product.name}</Link>
         </CardTitle>
         <CardDescription>{product.benefit}</CardDescription>
+        <p className="text-xs text-muted-foreground mt-2">
+            We can provide all types of Saudi dates. Contact us for a quote.
+        </p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
         <Button asChild variant="ghost" className="p-0 h-auto text-primary hover:text-primary">
@@ -49,3 +52,5 @@ export function ProductCard({ product }: ProductCardProps) {
     </Card>
   );
 }
+
+    

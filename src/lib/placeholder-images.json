@@ -7,12 +7,6 @@
       "imageHint": "palm farm"
     },
     {
-      "id": "safawi-dates",
-      "description": "Elongated, dark brown Safawi dates.",
-      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjteFEazR0RL0mtrp2scmrfiYVopCxQn1hkXBQ3_uwm4WXizq95Foc5sSxwG1kga8MOsVuTJ6i036kkE1L8bhzE2NiH25J7GVYor_s8AGdENqXpO90aI86An6rxJpgGhTUQ9m3FyH0TtvpQsAIdUvDh5IdYnR1IHE8DRG6DN6ZmZkJXIRWAtJ-Y73YXcCs/s320/WhatsApp%20Image%202025-10-22%20at%203.28.15%20PM.jpeg",
-      "imageHint": "safawi dates"
-    },
-    {
       "id": "sukkary-muftal-dates",
       "description": "Golden, conical Sukkary Muftal dates.",
       "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgTq4Sb9ssCnQhrubVZUwgJwIBMlbNwwrfTPjNqxiYV27muUMh4j8mulglVcUlRQkn-S4JejrTAfnOXxp3kL_AlxD6iZkwq7mZO8nXrIrf-ftKu_oQFJhKtzxK16pdPhYSPY67zjw3JHtFl69b4bta4zWNEKYhka89aEmaW6U-dseJSmXpnB4B-8Meosw/s320/WhatsApp%20Image%202025-10-22%20at%203.29.00%20PM.jpeg",
@@ -113,6 +107,18 @@
       "description": "Sukkary Muftal dates in a carton.",
       "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAdGEsTawGYfgnW3jOggm3f2Wz2ckSfNTwV9OB8qz_kenShVKeow7wFecvcfTO7ZLe3yHSQZe8_y65Bcgsww02Jf2K6rpK4536BaqeOA5Dip3k8gY84CDg_zoxRe6O6QpnjZY15Kasyj9GyFkcFWtPD2Cmrn93ttd21z_CsNlHC-FBjwq3XNPdkyY8rfw/s320/WhatsApp%20Image%202025-10-22%20at%204.30.29%20PM.jpeg",
       "imageHint": "dates carton"
+    },
+    {
+      "id": "safawi-dates",
+      "description": "Elongated, dark brown Safawi dates.",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjteFEazR0RL0mtrp2scmrfiYVopCxQn1hkXBQ3_uwm4WXizq95Foc5sSxwG1kga8MOsVuTJ6i036kkE1L8bhzE2NiH25J7GVYor_s8AGdENqXpO90aI86An6rxJpgGhTUQ9m3FyH0TtvpQsAIdUvDh5IdYnR1IHE8DRG6DN6ZmZkJXIRWAtJ-Y73YXcCs/s320/WhatsApp%20Image%202025-10-22%20at%203.28.15%20PM.jpeg",
+      "imageHint": "safawi dates"
+    },
+    {
+      "id": "medjool-dates-1",
+      "description": "Large, amber-colored Medjool dates.",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjnfO0MUf9xozRm9KqU7_dyJad68rP0GT4hZuR5OQvTIpwHMZarhh_Ze4li_rapmz_V0yUrwZ-kSinHU6XCYhKSz3xn_CJKJ17zFh6aN12vKg2p0eU-ydG8Ir4zZycYwAD59gNdRE3KSLwEy70iuwSy8Rnvm4v3ZGEUVX_850KLNBM84zA9yWTHKTD2-To/s320/WhatsApp%20Image%202025-11-12%20at%2010.52.03%20AM.jpeg",
+      "imageHint": "medjool dates"
     }
   ]
 }

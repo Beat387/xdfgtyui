@@ -60,7 +60,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Muftal Dates",
         slug: "sukkary-muftal",
-        imageIds: ["sukkary-muftal-dates", "sukkary-muftal-carton", "sukkary-muftal-dates-2"],
+        imageIds: ["sukkary-muftal-dates", "sukkary-muftal-carton"],
         benefit: "Crisp, sweet, and perfect for a natural energy boost.",
         description: "Sukkary dates, often called 'Royal Dates', are famous for their golden, light, and melt-in-your-mouth quality. The Muftal variety is firm and crisp, offering a unique sweetness that is both satisfying and not overpowering.",
         grades: ["Grade 1", "Grade 2"],
@@ -77,6 +77,16 @@ export const products: Product[] = [
         packSizes: ["1 kg pouch", "5 kg carton", "10 kg carton"],
         shortDescription: "Flavor: Extra sweet, juicy. Texture: Soft, moist, creamy. Origin: Al-Qassim."
     },
+    {
+        name: "Medjool Dates",
+        slug: "medjool",
+        imageIds: ["medjool-dates-1"],
+        benefit: "Large, sweet, and succulent with a caramel-like taste.",
+        description: "Often called the 'King of Dates,' Medjool dates are prized for their large size, soft texture, and rich, caramel-like flavor. They are perfect for snacking, baking, or as a natural sweetener.",
+        grades: ["Grade 1", "Grade 2"],
+        packSizes: ["1 kg pouch", "5 kg carton", "10 kg carton"],
+        shortDescription: "Flavor: Rich, caramel, sweet. Texture: Soft, chewy. Origin: Palestine, Jordan."
+    }
 ];
 
 type WhyChooseUs = {
@@ -104,6 +114,7 @@ export const pricing = [
     { variety: "Safawi", grade1: "$4.53", grade2: "$3.47" },
     { variety: "Sukkary Muftal", grade1: "$5.00", grade2: "$3.52" },
     { variety: "Sukkary Rutab (Fresh/Soft)", grade1: "$4.20", grade2: "$3.47" },
+    { variety: "Medjool", grade1: "$7.20", grade2: "$6.20" },
 ];
 
 export const nutritionInfo = {
@@ -160,3 +171,5 @@ export type ShippingRate = {
     '10-20 kg (SAR)': string;
     '20-30 kg (SAR)': string;
 };
+
+    
