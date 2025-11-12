@@ -57,13 +57,13 @@
     {
       "id": "farm-story-1",
       "description": "Hands carefully picking dates from a palm tree.",
-      "imageUrl": "https://images.unsplash.com/photo-1663918064404-0e780e0a6300?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxoYXJ2ZXN0aW5nJTIwZGF0ZXN8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEho5n3KtLSVxrlTeOp0BFxH09VrF6gHgCauW3ARYV35Mn4Q2gaT5dresKJdLW-nBAgs6p-P3pOFEosPg3GK2XtHEauPs4u2vLi4RpwxoR34UISFI9vNqKJ_L4k7-6ecNKlFo_-xbEotqHB6Y8tSNDzIGPvBmRmZw3lP8ra1AeZiYmr-grG-KFqXrrdzSkg/s320/5.%20Palm%20Farm.png",
       "imageHint": "harvesting dates"
     },
     {
       "id": "farm-story-2",
       "description": "Workers sorting and grading dates in a clean facility.",
-      "imageUrl": "https://images.unsplash.com/photo-1604443402123-0bf4dd913f05?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Zm9vZCUyMHByb2Nlc3Npbmd8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRmfuZYjg05Wfh4C4WyTfHsvxqaoi5vRyGzoRAoCDyi-l07ylxWGnwIxoYqejeth1Kg6NpNdaR0RePmsXGI-85cbqlwjZXP-nTkHLV4RpByUNSEpmse6QxO2GAUUQ9lkNCqt4tsEoG7e3LFyjTAMt-ZtISp8m5I06Re4enHTkpPxAkZaRA-SJuxFCiqio/s320/WhatsApp%20Image%202025-11-05%20at%208.41.22%20PM.jpeg",
       "imageHint": "food processing"
     },
     {
@@ -77,12 +77,6 @@
       "description": "A beautiful arrangement of various dates.",
       "imageUrl": "https://images.unsplash.com/photo-1621539913160-fa36c7f88a9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkYXRlcyUyMHZhcmlldHl8ZW58MHx8fHwxNzYyNDQxNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "dates variety"
-    },
-    {
-      "id": "sukkary-muftal-carton",
-      "description": "Sukkary Muftal dates in a carton.",
-      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAdGEsTawGYfgnW3jOggm3f2Wz2ckSfNTwV9OB8qz_kenShVKeow7wFecvcfTO7ZLe3yHSQZe8_y65Bcgsww02Jf2K6rpK4536BaqeOA5Dip3k8gY84CDg_zoxRe6O6QpnjZY15Kasyj9GyFkcFWtPD2Cmrn93ttd21z_CsNlHC-FBjwq3XNPdkyY8rfw/s320/WhatsApp%20Image%202025-10-22%20at%204.30.29%20PM.jpeg",
-      "imageHint": "dates carton"
     },
     {
       "id": "ajwa-dates-1",
@@ -115,10 +109,10 @@
       "imageHint": "safawi dates"
     },
     {
-      "id": "sukkary-muftal-dates-2",
+      "id": "sukkary-muftal-carton",
       "description": "Sukkary Muftal dates in a carton.",
       "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAdGEsTawGYfgnW3jOggm3f2Wz2ckSfNTwV9OB8qz_kenShVKeow7wFecvcfTO7ZLe3yHSQZe8_y65Bcgsww02Jf2K6rpK4536BaqeOA5Dip3k8gY84CDg_zoxRe6O6QpnjZY15Kasyj9GyFkcFWtPD2Cmrn93ttd21z_CsNlHC-FBjwq3XNPdkyY8rfw/s320/WhatsApp%20Image%202025-10-22%20at%204.30.29%20PM.jpeg",
-      "imageHint": "sukkary dates carton"
+      "imageHint": "dates carton"
     }
   ]
 }
