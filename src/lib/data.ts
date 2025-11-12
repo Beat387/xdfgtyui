@@ -50,7 +50,7 @@ export const products: Product[] = [
     {
         name: "Safawi Dates",
         slug: "safawi",
-        imageIds: ["safawi-dates"],
+        imageIds: ["safawi-dates", "safawi-dates-1", "safawi-dates-2"],
         benefit: "A soft, chewy date with a sweet flavor.",
         description: "Safawi dates are a soft, semi-dried date variety, characteristically identified by their particular deep black color, length, and medium size. They share similarities with Ajwa dates in terms of their refined texture and taste.",
         grades: ["Grade 1", "Grade 2"],

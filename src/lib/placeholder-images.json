@@ -79,7 +79,7 @@
       "imageHint": "dates variety"
     },
     {
-      "id": "sukkary-muftal-2",
+      "id": "sukkary-muftal-carton",
       "description": "Sukkary Muftal dates in a carton.",
       "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAdGEsTawGYfgnW3jOggm3f2Wz2ckSfNTwV9OB8qz_kenShVKeow7wFecvcfTO7ZLe3yHSQZe8_y65Bcgsww02Jf2K6rpK4536BaqeOA5Dip3k8gY84CDg_zoxRe6O6QpnjZY15Kasyj9GyFkcFWtPD2Cmrn93ttd21z_CsNlHC-FBjwq3XNPdkyY8rfw/s320/WhatsApp%20Image%202025-10-22%20at%204.30.29%20PM.jpeg",
       "imageHint": "dates carton"
@@ -101,6 +101,18 @@
       "description": "A carton of Ajwa dates.",
       "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtzwOaAdgIrN19lRwsUr3j5gGlx9423nuwsSgRerRJnJeIGiOywcLrfy62_WSTvLM_KO9nX7PFwBGo0RcNDESW06W3xZoBRxl9VOMkYkOYJlUPP9gZHE27FmvykNSFByCuZGssdY8PLTHC_uftXPfBn7ogOMQ13yWNAl6Hv28GRod29S0It9BcwfvqmRA/s320/WhatsApp%20Image%202025-10-22%20at%204.30.38%20PM%20(3).jpeg",
       "imageHint": "dates carton"
+    },
+    {
+      "id": "safawi-dates-1",
+      "description": "A carton of Safawi dates.",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZICWzsYBFHIw4jMcACc1Y8YcuCFSC-1DGq1Jp4JRbPFYbycdU7fJ2Ophvt_8wAy9f7wWSPh6hyXZgMrinkaPyvxZjpqofjzeq-7NPnOZ0DUk6sgZ9h5seTnU4pg2IrjXirQNjaEaJKYKw9bcAVk42rItNY-bCsA96aAjo6yhzTTG2rC92xB4-qYHTs-g/s320/WhatsApp%20Image%202025-10-22%20at%204.30.38%20PM%20(1).jpeg",
+      "imageHint": "safawi dates carton"
+    },
+    {
+      "id": "safawi-dates-2",
+      "description": "A close up of Safawi dates.",
+      "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJlAnNZDFjp7RG1CZaobX5pqa2U1kMFWsga-bwxd8xAcz5pfOzfiZGPOamL7hyphenhyphen5OudJ_RO6LegFQmVmTWYFzOYq5x_hzv9Bz0cQKUG-iAgGJECbWf0fyyj1p_wFtez70_HuA4PZWRJEP8YxbAxdmFuEUg94b4gkSPwFCmmTaqyRiNkk1VxYtjvHIPOqyc/s320/WhatsApp%20Image%202025-10-28%20at%201.52.56%20PM%20(1).jpeg",
+      "imageHint": "safawi dates"
     }
   ]
 }
