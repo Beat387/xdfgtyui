@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -64,8 +65,8 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-secondary">Our Finest Varieties</h2>
             <p className="mt-2 text-lg text-muted-foreground">Handpicked for exceptional quality and taste.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {products.slice(0, 4).map((product) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            {products.slice(0, 5).map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
