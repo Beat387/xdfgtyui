@@ -85,7 +85,7 @@ export default function RootLayout({
             <div className="gtranslate_wrapper"></div>
             <div className="relative flex min-h-screen flex-col">
               <Header />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 fade-in">{children}</main>
               <Footer />
             </div>
             <WhatsAppButton />

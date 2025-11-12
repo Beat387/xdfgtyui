@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center space-x-2 mb-4">
+            <Link href="/" className="flex items-center space-x-2 mb-4" prefetch={true}>
               <Palmtree className="h-8 w-8 text-primary" />
               <span className="text-xl font-headline font-bold">
                 {siteConfig.name}
@@ -28,6 +28,7 @@ export function Footer() {
                   <Link
                     href={link.href}
                     className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors"
+                    prefetch={true}
                   >
                     {link.title}
                   </Link>
@@ -43,6 +44,7 @@ export function Footer() {
                         <Link
                         href={link.href}
                         className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors"
+                        prefetch={true}
                         >
                         {link.title}
                         </Link>
@@ -52,6 +54,7 @@ export function Footer() {
                   <Link
                     href="/contact"
                     className="text-sm text-secondary-foreground/70 hover:text-primary transition-colors"
+                    prefetch={true}
                   >
                     Contact Us
                   </Link>

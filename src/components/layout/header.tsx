@@ -39,7 +39,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-screen-2xl items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
+        <Link href="/" className="mr-6 flex items-center space-x-2" prefetch={true}>
           <Palmtree className="h-6 w-6 text-primary" />
           <span className="font-headline font-bold sm:inline-block">
             {siteConfig.name}
@@ -54,6 +54,7 @@ export function Header() {
                 "transition-colors hover:text-primary",
                 pathname === link.href ? "text-foreground font-semibold" : "text-foreground/60"
               )}
+              prefetch={true}
             >
               {link.title}
             </Link>
@@ -74,6 +75,7 @@ export function Header() {
                         "transition-colors hover:text-primary w-full justify-start",
                         pathname === link.href ? "text-foreground font-semibold" : "text-foreground/60"
                     )}
+                    prefetch={true}
                     >
                     {link.title}
                     </Link>
@@ -85,7 +87,7 @@ export function Header() {
         <div className="flex flex-1 items-center justify-end space-x-2">
             <LoginButton />
             <Button asChild variant="ghost" size="icon" className="relative">
-                <Link href="/cart">
+                <Link href="/cart" prefetch={true}>
                     <ShoppingCart className="h-5 w-5" />
                     {cart.length > 0 && (
                         <Badge
@@ -99,7 +101,7 @@ export function Header() {
                 </Link>
             </Button>
            <Button asChild className="hidden md:inline-flex">
-              <Link href="/shop">Shop <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link href="/shop" prefetch={true}>Shop <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -124,13 +126,14 @@ export function Header() {
                         pathname === link.href ? "text-primary font-semibold" : "text-muted-foreground"
                     )}
                     onClick={() => setIsMobileMenuOpen(false)}
+                    prefetch={true}
                   >
                     {link.title}
                   </Link>
                 ))}
               </div>
                <Button asChild className="mt-8 w-full" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/contact">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/contact" prefetch={true}>Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </SheetContent>
           </Sheet>
