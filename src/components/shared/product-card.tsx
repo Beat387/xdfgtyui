@@ -6,7 +6,6 @@ import type { Product } from "@/lib/data";
 import placeholderData from "@/lib/placeholder-images.json";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
@@ -18,8 +17,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const image = PlaceHolderImages.find(p => p.id === product.imageIds[0]);
 
   return (
-    <Link href={`/shop/${product.slug}`} className="group block h-full transition-all duration-300 active:scale-95 hover:scale-105 hover:shadow-xl rounded-lg" prefetch={true}>
-      <Card className="flex h-full flex-col overflow-hidden">
+    <Link href={`/shop/${product.slug}`} className="group block h-full transition-all duration-200 hover:shadow-xl active:scale-95 rounded-lg" prefetch={true}>
+      <Card className="flex h-full flex-col overflow-hidden transition-all duration-200 group-hover:scale-[1.02]">
         <CardHeader className="p-0">
           {image && (
             <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden">
