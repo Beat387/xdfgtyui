@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { packagingOptions } from '@/lib/data';
 import placeholderData from '@/lib/placeholder-images.json';
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
@@ -58,7 +59,7 @@ export default function PackagingPage() {
             We specialize in private labeling and custom packaging. Let's create the perfect solution for your brand.
           </p>
           <Button asChild size="lg" className="mt-6">
-            <Link href="/contact">Contact Us For a Quote</Link>
+            <Link href="/contact">Contact Us For a Quote <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
       </div>

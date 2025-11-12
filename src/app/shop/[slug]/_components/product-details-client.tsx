@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type Product, siteConfig } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/context/cart-context";
 import { useToast } from "@/hooks/use-toast";
@@ -98,7 +98,7 @@ export function ProductDetailsClient({ product, images }: ProductDetailsClientPr
             Add to Cart
         </Button>
         <Button size="lg" asChild variant="secondary">
-            <Link href="/contact">Contact for Quote</Link>
+            <Link href="/contact">Contact for Quote <ArrowRight className="ml-2 h-4 w-4" /></Link>
         </Button>
         <Button size="lg" asChild variant="default" className="bg-transparent hover:bg-transparent p-0">
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-md">

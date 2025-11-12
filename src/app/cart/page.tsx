@@ -6,7 +6,7 @@ import { useCart } from '@/context/cart-context';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Trash2, ShoppingBag } from 'lucide-react';
+import { Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/lib/data';
 
 export default function CartPage() {
@@ -37,7 +37,7 @@ export default function CartPage() {
             <ShoppingBag className="mx-auto h-16 w-16 text-muted-foreground" />
             <p className="mt-4 text-lg text-muted-foreground">Your cart is empty.</p>
             <Button asChild className="mt-6">
-              <Link href="/shop">Continue Shopping</Link>
+              <Link href="/shop">Continue Shopping <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         ) : (

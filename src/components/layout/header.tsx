@@ -4,7 +4,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Palmtree, ChevronDown, ShoppingCart } from "lucide-react";
+import { Menu, Palmtree, ChevronDown, ShoppingCart, ArrowRight } from "lucide-react";
 
 import { siteConfig, navLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -99,7 +99,7 @@ export function Header() {
                 </Link>
             </Button>
            <Button asChild className="hidden md:inline-flex">
-              <Link href="/shop">Shop</Link>
+              <Link href="/shop">Shop <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
@@ -130,7 +130,7 @@ export function Header() {
                 ))}
               </div>
                <Button asChild className="mt-8 w-full" onClick={() => setIsMobileMenuOpen(false)}>
-                <Link href="/contact">Contact Us</Link>
+                <Link href="/contact">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </SheetContent>
           </Sheet>

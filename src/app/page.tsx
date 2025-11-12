@@ -8,7 +8,7 @@ import placeholderData from '@/lib/placeholder-images.json';
 import { products, whyChooseUs, packagingOptions, pricing, siteConfig } from '@/lib/data';
 import { ProductCard } from '@/components/shared/product-card';
 import type { Metadata } from 'next';
-import { Download } from 'lucide-react';
+import { Download, ArrowRight } from 'lucide-react';
 
 const { placeholderImages: PlaceHolderImages } = placeholderData;
 
@@ -49,10 +49,10 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Button asChild size="lg" className="font-bold text-base">
-              <Link href="/shop">Shop Now</Link>
+              <Link href="/shop">Shop Now <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="font-bold text-base">
-              <Link href="/contact">Contact Us</Link>
+              <Link href="/contact">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function Home() {
             <div className="text-center mt-6 text-sm text-muted-foreground">
                 <p>VAT 15% applies to KSA deliveries • Shipping quoted separately • MOQ 50 kg for wholesale.</p>
                 <Button asChild variant="link" className="text-primary mt-2">
-                    <Link href="/pricing">View Full Price List</Link>
+                    <Link href="/pricing">View Full Price List <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
             </div>
         </div>

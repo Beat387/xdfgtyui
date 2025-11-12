@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { siteConfig } from '@/lib/data';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 
@@ -67,7 +67,7 @@ export default function ContactPage() {
                 <CardContent className="flex-grow flex flex-col justify-center text-center">
                     <p className="text-lg text-muted-foreground">We typically respond to all inquiries within <strong>1 business day</strong>.</p>
                      <Button asChild size="lg" className="mt-6">
-                        <a href={whatsappLink} target="_blank" rel="noopener noreferrer">Message Us on WhatsApp</a>
+                        <a href={whatsappLink} target="_blank" rel="noopener noreferrer">Message Us on WhatsApp <ArrowRight className="ml-2 h-4 w-4" /></a>
                     </Button>
                 </CardContent>
             </Card>
