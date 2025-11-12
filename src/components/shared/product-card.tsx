@@ -17,8 +17,12 @@ export function ProductCard({ product }: ProductCardProps) {
   const image = PlaceHolderImages.find(p => p.id === product.imageIds[0]);
 
   return (
-    <Link href={`/shop/${product.slug}`} className="group block h-full transition-all duration-200 hover:shadow-xl active:scale-95 rounded-lg" prefetch={true}>
-      <Card className="flex h-full flex-col overflow-hidden transition-all duration-200 group-hover:scale-[1.02]">
+    <Link 
+      href={`/shop/${product.slug}`} 
+      className="group block h-full rounded-lg overflow-hidden transition-all duration-200 ease-in-out shadow-md hover:shadow-xl active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" 
+      prefetch={true}
+    >
+      <Card className="flex h-full flex-col border-0 bg-card">
         <CardHeader className="p-0">
           {image && (
             <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden">
@@ -27,7 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 alt={product.name}
                 width={400}
                 height={400}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
                 data-ai-hint={image.imageHint}
               />
             </div>
@@ -43,7 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <CardFooter className="p-4 pt-0">
           <div
             className={cn(
-              "p-0 h-auto text-primary flex items-center text-sm font-medium"
+              "text-primary flex items-center text-sm font-medium"
             )}
           >
             View Details <ArrowRight className="ml-2 h-4 w-4" />
