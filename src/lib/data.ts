@@ -60,7 +60,7 @@ export const products: Product[] = [
     {
         name: "Sukkary Muftal Dates",
         slug: "sukkary-muftal",
-        imageIds: ["sukkary-muftal-dates", "sukkary-muftal-carton"],
+        imageIds: ["sukkary-muftal-dates", "sukkary-muftal-carton", "sukkary-muftal-dates-2"],
         benefit: "Crisp, sweet, and perfect for a natural energy boost.",
         description: "Sukkary dates, often called 'Royal Dates', are famous for their golden, light, and melt-in-your-mouth quality. The Muftal variety is firm and crisp, offering a unique sweetness that is both satisfying and not overpowering.",
         grades: ["Grade 1", "Grade 2"],
