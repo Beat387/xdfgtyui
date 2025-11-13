@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   description: "Premium Saudi dates from Madinah. Ajwa, Safawi, Sukkary Muftal & Rutab. USD pricing, export-grade quality, MOQ 50 kg. Request a wholesale quote or WhatsApp us.",
   icons: {
-    icon: '/favicon.ico',
+    icon: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFQLOsvgkIAcIHOcjANHbt6JeepNX4IoEz9M9OiAPe0cYzTvNaAnoBerc8b4ZEcwIJsVi5yh5nnddO6Nt5sj_m_JW3Hykz1rrGlMpf6w8lLklgh0tj4tL-NkWxykrpDNMfnE44dGXP_IpiYa-y3gyJlFRotq-mZMrIHglecpGxNEz7JRY9Z6ieKMVFlHU/s1600/Screenshot%20Tool%20by%20cloudHQ%2011_13_2025%204_32_25%20PM.png',
   },
   viewport: {
     width: 1024,
